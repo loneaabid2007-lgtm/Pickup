@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffcc16">
+    <title>PICKUP</title>
+<link rel="manifest" href="manifest.webmanifest">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        .splash-screen {
+            text-align: center;
+        }
+
+        .pickup-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: #ffcc16;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: auto;
+            box-shadow: 0 10px 35px rgba(255, 204, 22, 0.3);
+            animation: appear 0.8s ease;
+        }
+
+        .pickup-circle h1 {
+            font-size: 30px;
+            font-weight: 900;
+            color: #111111;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            margin-top: 25px;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #777777;
+            font-weight: bold;
+        }
+
+        @keyframes appear {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="splash-screen">
+        <div class="pickup-circle">
+            <h1>PICKUP</h1>
+        </div>
+
+        <p class="tagline">YOUR RIDE, YOUR DESTINATION</p>
+    </div>
+
+    <script>
+        setTimeout(function () {
+            window.location. href = "login.html";
+        }, 3000);
+    </script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("PICKUP Service Worker Registered"))
+      .catch(error => console.error("Service Worker Error:", error));
+  });
+}
+</script>
+</body>
+</html>

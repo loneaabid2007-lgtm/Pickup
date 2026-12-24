@@ -1,0 +1,17 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "PICKUP",
+  "orientation": "any",
+  "scope": "/PICKUP/",
+  "short_name": "PICKUP",
+  "start_url": "/PICKUP/",
+  "theme_color": "#ffcc16",
+  "description": "PICKUP - Your Ride, Your Way. Book auto rides across jammu &amp;kashmir",
+  "lang": "en",
+  "categories": [
+    "navigation",
+    "travel"
+  ]
+}
