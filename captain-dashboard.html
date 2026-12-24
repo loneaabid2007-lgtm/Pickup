@@ -1,0 +1,1143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffcc16">
+<title>PICKUP - Captain Dashboard</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body {
+    background:#f5f6f8;
+    color:#222;
+    padding-bottom:90px;
+}
+
+.header {
+    background:#ffcc16;
+    padding:18px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo {
+    width:45px;
+    height:45px;
+    background:white;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-size:27px;
+    font-weight:bold;
+}
+
+.brand h1 { font-size:23px; }
+
+.notification {
+    font-size:23px;
+    color:#222;
+    text-decoration:none;
+}
+
+.welcome { padding:25px 20px 15px; }
+.welcome small { color:#888; }
+.welcome h2 { font-size:25px; margin-top:7px; }
+.welcome p { color:#777; font-size:13px; margin-top:6px; }
+
+.container { padding:0 16px; }
+
+.status-card {
+    background:white;
+    border-radius:14px;
+    padding:18px;
+    margin:12px 0 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.status-info h3 { font-size:16px; }
+.status-info p { color:#888; font-size:12px; margin-top:6px; }
+
+.toggle {
+    width:55px;
+    height:30px;
+    border-radius:30px;
+    border:none;
+    background:#bbb;
+    position:relative;
+    cursor:pointer;
+    flex-shrink:0;
+}
+
+.toggle::after {
+    content:"";
+    width:24px;
+    height:24px;
+    background:white;
+    border-radius:50%;
+    position:absolute;
+    top:3px;
+    left:3px;
+    transition:.2s;
+}
+
+.toggle.online { background:#20a464; }
+.toggle.online::after { left:28px; }
+.toggle:disabled { opacity:.6; }
+
+.stats {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.stat-card {
+    background:white;
+    padding:18px 14px;
+    border-radius:13px;
+}
+
+.stat-card span { font-size:22px; }
+.stat-card h3 { font-size:21px; margin-top:12px; }
+.stat-card p { color:#888; font-size:12px; margin-top:5px; }
+
+.section-title {
+    font-size:18px;
+    margin:22px 2px 13px;
+}
+
+.map {
+    width:100%;
+    height:300px;
+    border-radius:14px;
+    overflow:hidden;
+    background:#ddd;
+    border:1px solid #ddd;
+    z-index:1;
+}
+
+.location-status {
+    font-size:12px;
+    color:#777;
+    margin-top:8px;
+}
+
+.empty-state {
+    background:white;
+    padding:25px;
+    border-radius:14px;
+    text-align:center;
+    color:#888;
+    font-size:13px;
+}
+
+.empty-state span {
+    font-size:35px;
+    display:block;
+    margin-bottom:10px;
+}
+
+.ride-card {
+    background:white;
+    padding:16px;
+    border-radius:15px;
+    margin-bottom:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,.05);
+}
+
+.customer-row {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:15px;
+}
+
+.customer-photo {
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    object-fit:cover;
+    background:#eee;
+    border:1px solid #ddd;
+}
+
+.customer-info { flex:1; min-width:0; }
+.customer-info h3 { font-size:16px; overflow-wrap:anywhere; }
+.customer-info p { font-size:12px; color:#777; margin-top:4px; }
+
+.detail-line {
+    padding:11px 0;
+    border-top:1px solid #eee;
+    font-size:13px;
+    line-height:1.5;
+    overflow-wrap:anywhere;
+}
+
+.detail-line strong {
+    display:block;
+    color:#333;
+    margin-bottom:3px;
+}
+
+.fare-box {
+    background:#fff8d9;
+    border-radius:10px;
+    padding:13px;
+    margin-top:12px;
+}
+
+.fare-row {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin:7px 0;
+    font-size:13px;
+}
+
+.fare-row.total {
+    font-size:17px;
+    font-weight:bold;
+    border-bottom:1px solid #e9dca9;
+    padding-bottom:9px;
+}
+
+.fare-row.earning {
+    color:#16834d;
+    font-weight:bold;
+}
+
+.ride-actions {
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+.ride-actions button {
+    flex:1;
+    padding:13px 8px;
+    border:none;
+    border-radius:9px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.accept-btn { background:#20a464; color:white; }
+.reject-btn { background:#eee; color:#444; }
+.start-btn { background:#1677db; color:white; }
+.complete-btn { background:#16834d; color:white; }
+
+.ride-actions button:disabled { opacity:.6; }
+
+.ride-status {
+    padding:9px 12px;
+    background:#f2f5f8;
+    border-radius:8px;
+    margin-bottom:12px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.refresh-info {
+    color:#888;
+    font-size:11px;
+    margin:8px 2px;
+}
+
+.route-btn {
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:1px solid #ddd;
+    border-radius:9px;
+    background:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.route-btn:active { background:#fff5cf; }
+
+.bottom-nav {
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:72px;
+    background:white;
+    border-top:1px solid #eee;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    z-index:1000;
+}
+
+.nav-item {
+    flex:1;
+    text-decoration:none;
+    color:#888;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+    font-size:12px;
+}
+
+.nav-item span { font-size:21px; }
+.nav-item.active { color:#d99b18; font-weight:bold; }
+
+button { -webkit-tap-highlight-color:transparent; }
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">
+        <div class="logo">P</div>
+        <h1>PICKUP</h1>
+    </div>
+    <a href="notifications.html" class="notification">♧</a>
+</header>
+
+<section class="welcome">
+    <small>Welcome back, Captain</small>
+    <h2 id="captainName">Captain!</h2>
+    <p>Ready to start your next ride?</p>
+</section>
+
+<main class="container">
+
+    <div class="status-card">
+        <div class="status-info">
+            <h3 id="statusText">Checking status...</h3>
+            <p id="statusDescription">Please wait.</p>
+        </div>
+        <button class="toggle" id="onlineToggle" disabled></button>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <span>💰</span>
+            <h3 id="todayEarnings">₹0</h3>
+            <p>Today's Earnings</p>
+        </div>
+
+        <div class="stat-card">
+            <span>🚕</span>
+            <h3 id="completedCount">0</h3>
+            <p>Completed Rides</p>
+        </div>
+    </div>
+
+    <h3 class="section-title">Your Live Location</h3>
+    <div id="captainMap" class="map"></div>
+    <p id="locationStatus" class="location-status">Waiting for location permission...</p>
+
+    <h3 class="section-title">Your Active Ride</h3>
+    <div id="activeRides">
+        <div class="empty-state"><span>🚕</span>No active ride.</div>
+    </div>
+
+    <h3 class="section-title">Incoming Ride Requests</h3>
+    <p class="refresh-info" id="refreshInfo">Requests refresh automatically.</p>
+
+    <div id="rideRequests">
+        <div class="empty-state"><span>🚕</span>Checking for ride requests...</div>
+    </div>
+
+    <h3 class="section-title" id="routeHeading">Selected Customer Route</h3>
+    <div id="requestMap" class="map"></div>
+    <p class="location-status" id="routeStatus">Select a ride request to view its route.</p>
+
+</main>
+
+<nav class="bottom-nav">
+    <a href="captain-dashboard.html" class="nav-item active">
+        <span>⌂</span>Home
+    </a>
+    <a href="captain-rides.html" class="nav-item">
+        <span>🚕</span>Rides
+    </a>
+    <a href="captain-profile.html" class="nav-item">
+        <span>♙</span>Profile
+    </a>
+</nav>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const $ = id => document.getElementById(id);
+
+const toggle = $("onlineToggle");
+const statusText = $("statusText");
+const statusDescription = $("statusDescription");
+
+let isOnline = false;
+let isBusy = false;
+let captainUser = null;
+let refreshTimer = null;
+let locationWatch = null;
+let captainMarker = null;
+let selectedRouteLayer = null;
+let selectedMarkers = [];
+let dismissedRides = new Set();
+let requests = [];
+let activeRides = [];
+let actionInProgress = new Set();
+
+const fallbackPhoto =
+    "data:image/svg+xml," +
+    encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+    <rect width="100%" height="100%" fill="#eeeeee"/>
+    <text x="50%" y="55%" text-anchor="middle"
+    font-size="40" fill="#999">👤</text>
+    </svg>`);
+
+const captainMap = L.map("captainMap").setView([33.731,75.148],13);
+
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution:"&copy; OpenStreetMap contributors",
+    maxZoom:19
+}).addTo(captainMap);
+
+const requestMap = L.map("requestMap").setView([33.731,75.148],12);
+
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution:"&copy; OpenStreetMap contributors",
+    maxZoom:19
+}).addTo(requestMap);
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+function money(value) {
+    return "₹" + Number(value || 0).toFixed(2);
+}
+
+function updateUI(online) {
+    isOnline = online;
+    toggle.classList.toggle("online",online);
+
+    statusText.textContent = online ? "You are Online" : "You are Offline";
+
+    statusDescription.textContent = online
+        ? "You are ready to receive ride requests."
+        : "Go online to receive ride requests.";
+}
+
+async function loadCaptainStatus() {
+    toggle.disabled = true;
+
+    try {
+        const {data:{user},error:authError} = await supabase.auth.getUser();
+
+        if (authError || !user) throw new Error("Please login again.");
+
+        captainUser = user;
+
+        const {data:profile,error} = await supabase
+            .from("profiles")
+            .select("full_name,role,driver_status,is_online")
+            .eq("id",user.id)
+            .single();
+
+        if (error) throw error;
+
+        if (profile.role !== "captain" || profile.driver_status !== "approved") {
+            throw new Error("Your captain account is not approved.");
+        }
+
+        if (profile.full_name) {
+            $("captainName").textContent = profile.full_name + "!";
+        }
+
+        updateUI(profile.is_online === true);
+        toggle.disabled = false;
+
+        await loadActiveRides();
+        await loadCompletedStats();
+
+        if (isOnline) {
+            await loadRideRequests();
+            startRefresh();
+        }
+
+    } catch(error) {
+        statusText.textContent = "Status unavailable";
+        statusDescription.textContent = error.message;
+        console.error(error);
+    }
+}
+
+async function toggleStatus() {
+    if (isBusy) return;
+
+    isBusy = true;
+    toggle.disabled = true;
+
+    const desiredStatus = !isOnline;
+    statusDescription.textContent = "Updating your status...";
+
+    try {
+        const {data,error} = await supabase.rpc(
+            "set_captain_online",
+            {desired_status:desiredStatus}
+        );
+
+        if (error) throw error;
+        if (data !== desiredStatus) throw new Error("Status update not confirmed.");
+
+        updateUI(desiredStatus);
+
+        if (desiredStatus) {
+            dismissedRides.clear();
+            await loadRideRequests();
+            startRefresh();
+        } else {
+            stopRefresh();
+
+            $("rideRequests").innerHTML = `
+                <div class="empty-state">
+                    <span>🔴</span>
+                    You are offline. Go online to receive requests.
+                </div>`;
+        }
+
+    } catch(error) {
+        statusDescription.textContent = "Update failed: " + error.message;
+        alert("Could not update status. Please try again.");
+    } finally {
+        isBusy = false;
+        toggle.disabled = false;
+    }
+}
+
+toggle.addEventListener("click",toggleStatus);
+
+async function getCustomerPhoto(photo) {
+    if (!photo) return fallbackPhoto;
+
+    try {
+        const marker = "/Profile-photos/";
+        let path = photo;
+
+        if (photo.includes(marker)) {
+            path = decodeURIComponent(photo.split(marker)[1].split("?")[0]);
+        }
+
+        if (!photo.startsWith("http") || photo.includes("/storage/v1/object/")) {
+            const {data,error} = await supabase.storage
+                .from("Profile-photos")
+                .createSignedUrl(path,3600);
+
+            if (!error && data?.signedUrl) return data.signedUrl;
+            return fallbackPhoto;
+        }
+
+        return photo;
+    } catch(error) {
+        console.error("Photo loading error:",error);
+        return fallbackPhoto;
+    }
+}
+
+// INCOMING REQUESTS
+
+async function loadRideRequests() {
+    if (!isOnline || !captainUser) return;
+
+    try {
+        const {data,error} = await supabase.rpc("get_captain_ride_requests");
+        if (error) throw error;
+
+        requests = data || [];
+        renderRequests();
+
+        $("refreshInfo").textContent =
+            "Last updated: " + new Date().toLocaleTimeString();
+
+    } catch(error) {
+        console.error("Ride requests error:",error);
+        $("rideRequests").innerHTML = `
+            <div class="empty-state">
+                Unable to load requests.
+                <p>${escapeHTML(error.message)}</p>
+            </div>`;
+    }
+}
+
+async function buildRideCard(ride,mode) {
+    const photo = await getCustomerPhoto(ride.customer_photo);
+
+    let buttons = "";
+
+    if (mode === "incoming") {
+        buttons = `
+            <div class="ride-actions">
+                <button class="accept-btn" data-accept="${escapeHTML(ride.ride_id)}">Accept Ride</button>
+                <button class="reject-btn" data-reject="${escapeHTML(ride.ride_id)}">Reject</button>
+            </div>`;
+    }
+
+    if (mode === "accepted") {
+        buttons = `
+            <div class="ride-actions">
+                <button class="start-btn" data-start="${escapeHTML(ride.ride_id)}">Start Ride</button>
+            </div>`;
+    }
+
+    if (mode === "started") {
+        buttons = `
+            <div class="ride-actions">
+                <button class="complete-btn" data-complete="${escapeHTML(ride.ride_id)}">Complete Ride</button>
+            </div>`;
+    }
+
+    const statusLabel = {
+        incoming:"New Request",
+        accepted:"Ride Accepted",
+        started:"Ride In Progress",
+        completed:"Ride Completed"
+    }[mode] || mode;
+
+    return `
+    <div class="ride-card">
+        <div class="ride-status">${escapeHTML(statusLabel)}</div>
+
+        <div class="customer-row">
+            <img class="customer-photo"
+                src="${escapeHTML(photo)}"
+                onerror="this.src='${fallbackPhoto}'"
+                alt="Customer photo">
+
+            <div class="customer-info">
+                <h3>${escapeHTML(ride.customer_name || "Customer")}</h3>
+                <p>Customer</p>
+            </div>
+        </div>
+
+        <div class="detail-line">
+            <strong>📞 Phone Number</strong>
+            ${escapeHTML(ride.customer_phone || "Not provided")}
+        </div>
+
+        <div class="detail-line">
+            <strong>✉️ Email</strong>
+            ${escapeHTML(ride.customer_email || "Not provided")}
+        </div>
+
+        <div class="detail-line">
+            <strong>📍 Pickup Location</strong>
+            ${escapeHTML(ride.pickup_address)}
+        </div>
+
+        <div class="detail-line">
+            <strong>🏁 Customer Destination</strong>
+            ${escapeHTML(ride.destination_address)}
+        </div>
+
+        <div class="detail-line">
+            <strong>📏 Distance</strong>
+            ${escapeHTML(ride.distance_km ?? "Not available")} km
+        </div>
+
+        <div class="detail-line">
+            <strong>👥 Passengers</strong>
+            ${escapeHTML(ride.passenger_count)}
+        </div>
+
+        <div class="fare-box">
+            <div class="fare-row total">
+                <span>Total Customer Fare</span>
+                <span>${money(ride.total_fare)}</span>
+            </div>
+            <div class="fare-row earning">
+                <span>Your Earning (90%)</span>
+                <span>${money(ride.captain_earning)}</span>
+            </div>
+            <div class="fare-row">
+                <span>PICKUP Commission (10%)</span>
+                <span>${money(ride.pickup_commission)}</span>
+            </div>
+        </div>
+
+        ${buttons}
+
+        <button class="route-btn" data-route="${escapeHTML(ride.ride_id)}">
+            View Route on Map
+        </button>
+    </div>`;
+}
+
+// RENDER INCOMING REQUESTS
+
+async function renderRequests() {
+    const container = $("rideRequests");
+
+    const visible = requests.filter(ride =>
+        !dismissedRides.has(ride.ride_id)
+    );
+
+    if (!visible.length) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <span>🚕</span>
+                No ride requests available right now.
+            </div>`;
+        return;
+    }
+
+    container.innerHTML = `<div class="empty-state">Loading customer details...</div>`;
+
+    const cards = await Promise.all(
+        visible.map(ride => buildRideCard(ride,"incoming"))
+    );
+
+    container.innerHTML = cards.join("");
+    attachCardEvents(container);
+}
+
+// ACTIVE RIDES: SECURE RPC
+
+async function loadActiveRides() {
+    if (!captainUser) return;
+
+    try {
+        const {data,error} = await supabase.rpc("get_captain_active_rides");
+        if (error) throw error;
+
+        activeRides = (data || []).map(ride => ({
+            ...ride,
+            ride_id:ride.ride_id
+        }));
+
+        await renderActiveRides();
+
+    } catch(error) {
+        console.error("Active rides error:",error);
+
+        $("activeRides").innerHTML = `
+            <div class="empty-state">
+                Could not load active rides.
+                <p>${escapeHTML(error.message)}</p>
+            </div>`;
+    }
+}
+
+async function renderActiveRides() {
+    const container = $("activeRides");
+
+    if (!activeRides.length) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <span>🚕</span>
+                No active ride. Accept a request to begin.
+            </div>`;
+        return;
+    }
+
+    const cards = await Promise.all(
+        activeRides.map(ride => buildRideCard(ride,ride.status))
+    );
+
+    container.innerHTML = cards.join("");
+    attachCardEvents(container);
+}
+
+// BUTTON EVENTS
+
+function attachCardEvents(container) {
+    container.querySelectorAll("[data-accept]").forEach(button => {
+        button.addEventListener("click",() => {
+            acceptRide(button.dataset.accept,button);
+        });
+    });
+
+    container.querySelectorAll("[data-reject]").forEach(button => {
+        button.addEventListener("click",() => {
+            rejectRide(button.dataset.reject);
+        });
+    });
+
+    container.querySelectorAll("[data-start]").forEach(button => {
+        button.addEventListener("click",() => {
+            startRide(button.dataset.start,button);
+        });
+    });
+
+    container.querySelectorAll("[data-complete]").forEach(button => {
+        button.addEventListener("click",() => {
+            completeRide(button.dataset.complete,button);
+        });
+    });
+
+    container.querySelectorAll("[data-route]").forEach(button => {
+        button.addEventListener("click",() => {
+            const id = button.dataset.route;
+
+            const ride = [...requests,...activeRides].find(
+                item => String(item.ride_id || item.id) === String(id)
+            );
+
+            if (ride) showCustomerRoute(ride);
+            else alert("Ride details not found. Please refresh.");
+        });
+    });
+}
+
+// MAP ROUTE
+
+async function showCustomerRoute(ride) {
+    const start = [
+        Number(ride.pickup_lat),
+        Number(ride.pickup_lng)
+    ];
+
+    const end = [
+        Number(ride.destination_lat),
+        Number(ride.destination_lng)
+    ];
+
+    if (![...start,...end].every(Number.isFinite) ||
+        Math.abs(start[0]) > 90 || Math.abs(end[0]) > 90 ||
+        Math.abs(start[1]) > 180 || Math.abs(end[1]) > 180) {
+        $("routeStatus").textContent =
+            "Customer location coordinates are unavailable.";
+        alert("Pickup or destination coordinates are missing.");
+        return;
+    }
+
+    selectedMarkers.forEach(marker => requestMap.removeLayer(marker));
+    selectedMarkers = [];
+
+    if (selectedRouteLayer) {
+        requestMap.removeLayer(selectedRouteLayer);
+        selectedRouteLayer = null;
+    }
+
+    selectedMarkers.push(
+        L.marker(start).addTo(requestMap).bindPopup("Customer Pickup")
+    );
+
+    selectedMarkers.push(
+        L.marker(end).addTo(requestMap).bindPopup("Customer Destination")
+    );
+
+    $("routeStatus").textContent = "Loading driving route...";
+
+    $("routeHeading").scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+
+    setTimeout(() => requestMap.invalidateSize(),300);
+
+    requestMap.fitBounds([start,end],{padding:[30,30]});
+
+    try {
+        const url =
+            "https://router.project-osrm.org/route/v1/driving/" +
+            start[1] + "," + start[0] + ";" +
+            end[1] + "," + end[0] +
+            "?overview=full&geometries=geojson";
+
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Route server unavailable.");
+
+        const result = await response.json();
+
+        if (!result.routes || !result.routes.length) {
+            throw new Error("Driving route not found.");
+        }
+
+        const coordinates = result.routes[0].geometry.coordinates.map(
+            point => [point[1],point[0]]
+        );
+
+        selectedRouteLayer = L.polyline(coordinates,{
+            color:"#e0a900",
+            weight:5
+        }).addTo(requestMap);
+
+        requestMap.fitBounds(
+            selectedRouteLayer.getBounds(),
+            {padding:[30,30]}
+        );
+
+        $("routeStatus").textContent =
+            "Driving route displayed. Distance: " +
+            (result.routes[0].distance / 1000).toFixed(2) + " km";
+
+        selectedMarkers[0].openPopup();
+
+    } catch(error) {
+        console.error("Route error:",error);
+
+        selectedRouteLayer = L.polyline([start,end],{
+            color:"#e0a900",
+            weight:4,
+            dashArray:"8 8"
+        }).addTo(requestMap);
+
+        requestMap.fitBounds(
+            selectedRouteLayer.getBounds(),
+            {padding:[30,30]}
+        );
+
+        $("routeStatus").textContent =
+            "Driving route unavailable. Showing straight-line route instead.";
+    }
+
+    setTimeout(() => requestMap.invalidateSize(),400);
+}
+
+// ACCEPT RIDE
+
+async function acceptRide(rideId,button) {
+    if (actionInProgress.has(rideId)) return;
+    if (!confirm("Do you want to accept this ride?")) return;
+
+    actionInProgress.add(rideId);
+    button.disabled = true;
+    button.textContent = "Accepting...";
+
+    try {
+        const {data,error} = await supabase.rpc(
+            "accept_captain_ride",
+            {requested_ride_id:rideId}
+        );
+
+        if (error) throw error;
+
+        alert("Ride accepted successfully!");
+
+        await Promise.all([loadRideRequests(),loadActiveRides()]);
+
+    } catch(error) {
+        alert("Ride could not be accepted: " + error.message);
+        await loadRideRequests();
+    } finally {
+        actionInProgress.delete(rideId);
+    }
+}
+
+// START RIDE
+
+async function startRide(rideId,button) {
+    if (actionInProgress.has(rideId)) return;
+    if (!confirm("Are you sure you want to START this ride?")) return;
+
+    actionInProgress.add(rideId);
+    button.disabled = true;
+    button.textContent = "Starting...";
+
+    try {
+        const {data,error} = await supabase.rpc(
+            "start_captain_ride",
+            {requested_ride_id:rideId}
+        );
+
+        if (error) throw error;
+        if (data !== "started") throw new Error("Ride start was not confirmed.");
+
+        alert("Ride started successfully!");
+
+        await Promise.all([loadActiveRides(),loadCompletedStats()]);
+
+    } catch(error) {
+        alert("Could not start ride: " + error.message);
+        await loadActiveRides();
+    } finally {
+        actionInProgress.delete(rideId);
+    }
+}
+
+// COMPLETE RIDE
+
+
+async function completeRide(rideId,button) {
+    if (actionInProgress.has(rideId)) return;
+
+    if (!confirm("Are you sure the ride is completed?")) {
+        return;
+    }
+
+    actionInProgress.add(rideId);
+    button.disabled = true;
+    button.textContent = "Completing...";
+
+    try {
+        const {data,error} = await supabase.rpc(
+            "complete_captain_ride",
+            {requested_ride_id:rideId}
+        );
+
+        if (error) throw error;
+
+        if (data !== "completed") {
+            throw new Error("Ride completion was not confirmed.");
+        }
+
+        // Remove completed ride immediately from active rides
+        activeRides = activeRides.filter(
+            ride => String(ride.ride_id) !== String(rideId)
+        );
+
+        await renderActiveRides();
+
+        // Update earnings and completed ride statistics
+        await loadCompletedStats();
+
+        alert("Ride completed successfully!");
+
+    } catch(error) {
+        alert("Could not complete ride: " + error.message);
+        await loadActiveRides();
+
+    } finally {
+        actionInProgress.delete(rideId);
+    }
+}
+
+
+// REJECT / DISMISS
+
+function rejectRide(rideId) {
+    if (!confirm("Hide this request from your dashboard?")) return;
+    dismissedRides.add(rideId);
+    renderRequests();
+}
+
+// STATS
+
+async function loadCompletedStats() {
+    if (!captainUser) return;
+
+    try {
+        const { data, error } = await supabase.rpc(
+            "get_captain_earnings_stats"
+        );
+
+        if (error) throw error;
+
+        const stats = data?.[0];
+
+        if (!stats) throw new Error("Earnings data unavailable.");
+
+        $("todayEarnings").textContent =
+            money(stats.today_earnings);
+
+        $("completedCount").textContent =
+            stats.completed_count;
+
+        $("totalEarnings").textContent =
+            money(stats.total_earnings);
+
+    } catch(error) {
+        console.error("Earnings error:", error);
+    }
+}
+
+// REFRESH
+
+function startRefresh() {
+    stopRefresh();
+
+    refreshTimer = setInterval(() => {
+        if (!isOnline) return;
+
+        loadRideRequests();
+        loadActiveRides();
+        loadCompletedStats();
+    },12000);
+}
+
+function stopRefresh() {
+    if (refreshTimer) {
+        clearInterval(refreshTimer);
+        refreshTimer = null;
+    }
+}
+
+// CAPTAIN LOCATION
+
+function startCaptainLocation() {
+    if (!navigator.geolocation) {
+        $("locationStatus").textContent =
+            "Your device does not support location.";
+        return;
+    }
+
+    $("locationStatus").textContent = "Getting your current location...";
+
+    locationWatch = navigator.geolocation.watchPosition(
+        position => {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+            const location = [lat,lng];
+
+            if (!captainMarker) {
+                captainMarker = L.marker(location)
+                    .addTo(captainMap)
+                    .bindPopup("Your Current Location");
+
+                captainMap.setView(location,16);
+            } else {
+                captainMarker.setLatLng(location);
+            }
+
+            $("locationStatus").textContent = "Your location is updating.";
+        },
+        error => {
+            $("locationStatus").textContent =
+                "Location error: " + error.message;
+        },
+        {
+            enableHighAccuracy:true,
+            maximumAge:5000,
+            timeout:15000
+        }
+    );
+}
+
+// INITIALIZE
+
+loadCaptainStatus();
+startCaptainLocation();
+
+window.addEventListener("resize",() => {
+    captainMap.invalidateSize();
+    requestMap.invalidateSize();
+});
+
+</script>
+</body>
+</html>

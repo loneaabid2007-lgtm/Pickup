@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffcc16">
+<title>PICKUP - Notifications</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f5f5;
+    color: #222;
+}
+
+header {
+    background: #ffcc16;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.back {
+    border: none;
+    background: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+header h2 {
+    font-size: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px 15px;
+}
+
+.top-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.top-actions p {
+    color: #666;
+    font-size: 14px;
+}
+
+.top-actions button {
+    background: #ffcc16;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.notification {
+    background: white;
+    padding: 17px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #eee;
+}
+
+.notification.unread {
+    border-left: 5px solid #ffcc16;
+    background: #fffdf3;
+}
+
+.notification h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.notification p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #666;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.notification small {
+    display: block;
+    margin-top: 12px;
+    color: #999;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.actions button {
+    border: none;
+    padding: 9px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.read-btn {
+    background: #e8f5e9;
+    color: #267b38;
+}
+
+.delete-btn {
+    background: #ffe5e5;
+    color: #c62828;
+}
+
+.empty {
+    background: white;
+    padding: 35px 15px;
+    text-align: center;
+    color: #777;
+    border-radius: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <button class="back" onclick="history.back()">←</button>
+    <h2>Notifications</h2>
+</header>
+
+<div class="container">
+
+    <div class="top-actions">
+        <p id="unreadCount">Loading...</p>
+        <button id="markAllBtn">Mark All Read</button>
+    </div>
+
+    <div id="notificationList">
+        <p class="empty">Loading notifications...</p>
+    </div>
+
+</div>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+
+function formatDate(value) {
+    if (!value) return "";
+
+    return new Date(value).toLocaleString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+async function initialize() {
+
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error || !data.session) {
+        location.href = "login.html";
+        return;
+    }
+
+    currentUser = data.session.user;
+
+    const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", currentUser.id)
+        .single();
+
+    if (profileError || !profile ||
+        !["customer", "captain"].includes(profile.role)) {
+        alert("Account verification failed.");
+        location.href = "login.html";
+        return;
+    }
+
+    await loadNotifications();
+}
+
+async function loadNotifications() {
+
+    const { data, error } = await supabase
+        .from("notifications")
+        .select("*")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error(error);
+
+        $("notificationList").innerHTML =
+            '<p class="empty">Could not load notifications.</p>';
+
+        return;
+    }
+
+    const notifications = data || [];
+
+    const unread = notifications.filter(n => !n.is_read).length;
+
+    $("unreadCount").textContent =
+        unread + (unread === 1 ?
+        " unread notification" : " unread notifications");
+
+    $("markAllBtn").disabled = unread === 0;
+    $("markAllBtn").style.opacity = unread === 0 ? ".5" : "1";
+
+    $("notificationList").innerHTML = "";
+
+    if (notifications.length === 0) {
+        $("notificationList").innerHTML =
+            '<p class="empty">🔔 No notifications yet.</p>';
+        return;
+    }
+
+    notifications.forEach(item => {
+
+        const card = document.createElement("div");
+
+        card.className =
+            "notification" + (item.is_read ? "" : " unread");
+
+        const title = document.createElement("h3");
+        title.textContent =
+            (item.is_read ? "🔔 " : "🟡 ") + item.title;
+
+        const message = document.createElement("p");
+        message.textContent = item.message;
+
+        const date = document.createElement("small");
+        date.textContent = formatDate(item.created_at);
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        if (!item.is_read) {
+            const readBtn = document.createElement("button");
+            readBtn.className = "read-btn";
+            readBtn.textContent = "Mark as Read";
+
+            readBtn.addEventListener("click", () =>
+                markAsRead(item.id)
+            );
+
+            actions.appendChild(readBtn);
+        }
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "delete-btn";
+        deleteBtn.textContent = "Delete";
+
+        deleteBtn.addEventListener("click", () =>
+            deleteNotification(item.id)
+        );
+
+        actions.appendChild(deleteBtn);
+
+        card.append(title, message, date, actions);
+
+        $("notificationList").appendChild(card);
+    });
+}
+
+async function markAsRead(id) {
+
+    const { error } = await supabase
+        .from("notifications")
+        .update({ is_read: true })
+        .eq("id", id)
+        .eq("user_id", currentUser.id);
+
+    if (error) {
+        alert("Could not update notification.");
+        console.error(error);
+        return;
+    }
+
+    await loadNotifications();
+}
+
+$("markAllBtn").addEventListener("click", async () => {
+
+    const { error } = await supabase
+        .from("notifications")
+        .update({ is_read: true })
+        .eq("user_id", currentUser.id)
+        .eq("is_read", false);
+
+    if (error) {
+        alert("Could not update notifications.");
+        console.error(error);
+        return;
+    }
+
+    await loadNotifications();
+});
+
+async function deleteNotification(id) {
+
+    if (!confirm("Delete this notification?")) return;
+
+    const { error } = await supabase
+        .from("notifications")
+        .delete()
+        .eq("id", id)
+        .eq("user_id", currentUser.id);
+
+    if (error) {
+        alert("Could not delete notification.");
+        console.error(error);
+        return;
+    }
+
+    await loadNotifications();
+}
+
+initialize();
+</script>
+
+</body>
+</html>

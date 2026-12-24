@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PICKUP Backend Test</title>
+</head>
+<body>
+
+  <h2>PICKUP Backend Connection</h2>
+  <p id="status">Checking connection...</p>
+
+  <script type="module">
+    import { supabase } from "./supabase.js";
+
+    const status = document.getElementById("status");
+
+    try {
+      const { error } = await supabase
+        .from("backend_test")
+        .select("*")
+        .limit(1);
+
+      if (error) throw error;
+
+      status.textContent = "PICKUP Backend Connected!";
+      status.style.color = "green";
+
+    } catch (error) {
+      status.textContent = "Connection issue: " + error.message;
+      status.style.color = "red";
+      console.error(error);
+    }
+  </script>
+
+</body>
+</html>

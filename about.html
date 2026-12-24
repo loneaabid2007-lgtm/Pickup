@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffcc16">
+<title>About PICKUP</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f5f5;
+    color: #222;
+}
+
+header {
+    background: #ffcc16;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.back {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px 15px;
+}
+
+.hero {
+    background: #ffcc16;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 16px;
+    margin-bottom: 18px;
+}
+
+.logo {
+    width: 75px;
+    height: 75px;
+    background: #222;
+    color: #ffcc16;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    font-weight: bold;
+    margin: auto auto 13px;
+}
+
+.hero h1 {
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+.hero p {
+    margin-top: 9px;
+    color: #444;
+    font-size: 14px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.card p {
+    color: #666;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.steps {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    align-items: flex-start;
+}
+
+.number {
+    min-width: 32px;
+    height: 32px;
+    background: #ffcc16;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.steps h4 {
+    margin-bottom: 5px;
+}
+
+.steps p {
+    font-size: 13px;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.info:last-child {
+    border-bottom: none;
+}
+
+.info span:last-child {
+    color: #777;
+    text-align: right;
+}
+
+footer {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <button class="back" onclick="history.back()">←</button>
+    <h2>About PICKUP</h2>
+</header>
+
+<div class="container">
+
+    <div class="hero">
+        <div class="logo">P</div>
+        <h1>PICKUP</h1>
+        <p>Your Ride. Your Destination.</p>
+    </div>
+
+    <div class="card">
+        <h3>Who We Are</h3>
+        <p>
+            PICKUP is a ride-booking platform concept designed
+            to connect passengers with auto-rickshaw captains
+            across Jammu & Kashmir.
+            Our aim is to make local transportation more
+            convenient, accessible and organized.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Our Mission</h3>
+        <p>
+            Our mission is to build a reliable platform that
+            helps passengers find rides and gives auto-rickshaw
+            captains an opportunity to connect with customers.
+            We want to contribute to a better local transportation
+            experience in Jammu & Kashmir.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>How PICKUP Works</h3>
+
+        <div class="steps">
+            <div class="number">1</div>
+            <div>
+                <h4>Choose Your Destination</h4>
+                <p>Enter your pickup and destination details.</p>
+            </div>
+        </div>
+
+        <div class="steps">
+            <div class="number">2</div>
+            <div>
+                <h4>Find a Captain</h4>
+                <p>Your ride request is offered to an eligible online captain.</p>
+            </div>
+        </div>
+
+        <div class="steps">
+            <div class="number">3</div>
+            <div>
+                <h4>Captain Accepts</h4>
+                <p>Once accepted, your ride details become available.</p>
+            </div>
+        </div>
+
+        <div class="steps">
+            <div class="number">4</div>
+            <div>
+                <h4>Complete Your Ride</h4>
+                <p>Travel to your destination and complete the ride.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>For Customers</h3>
+        <p>
+            Customers can request rides, choose passenger count,
+            view ride information and access their ride history.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>For Captains</h3>
+        <p>
+            Approved captains can manage their online status,
+            receive ride offers and view their ride and earnings
+            information.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>App Information</h3>
+
+        <div class="info">
+            <span>App Name</span>
+            <span>PICKUP</span>
+        </div>
+
+        <div class="info">
+            <span>Version</span>
+            <span>1.0.0 (Development)</span>
+        </div>
+
+        <div class="info">
+            <span>Platform</span>
+            <span>Android Web App</span>
+        </div>
+
+        <div class="info">
+            <span>Service Area</span>
+            <span>Jammu & Kashmir</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Contact & Support</h3>
+        <p>
+            Need help with PICKUP? Visit the Help & Support
+            section in your profile to submit a support request.
+        </p>
+    </div>
+
+    <footer>
+        © 2026 PICKUP. All rights reserved.
+        <br><br>
+        Built with the vision of improving local mobility.
+    </footer>
+
+</div>
+
+</body>
+</html>

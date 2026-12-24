@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffcc16">
+
+<title>PICKUP - Customer Dashboard</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f6f8;
+    color: #222;
+    overflow: hidden;
+}
+
+#customerMap {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: #e4e9e5;
+}
+
+/* HEADER */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 18px;
+    background: #ffcc16;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 500;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    width: 42px;
+    height: 42px;
+    background: white;
+    color: #222;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.brand h1 {
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.notification {
+    font-size: 23px;
+    text-decoration: none;
+    color: #222;
+}
+
+/* LOCATION BUTTON */
+
+.map-location-btn {
+    position: fixed;
+    right: 17px;
+    bottom: 350px;
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    font-size: 21px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    z-index: 400;
+    cursor: pointer;
+}
+
+/* BOOKING SHEET */
+
+.booking-sheet {
+    position: fixed;
+    bottom: 72px;
+    left: 0;
+    width: 100%;
+    height: 265px;
+    max-height: calc(100dvh - 90px);
+    background: #fff;
+    border-radius: 22px 22px 0 0;
+    z-index: 600;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.16);
+    display: flex;
+    flex-direction: column;
+    transition: height 0.3s ease;
+    overflow: hidden;
+}
+
+.booking-sheet.expanded {
+    height: calc(100dvh - 105px);
+}
+
+/* HANDLE */
+
+.sheet-handle {
+    width: 100%;
+    min-height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    background: white;
+    border: none;
+    cursor: grab;
+    touch-action: none;
+}
+
+.handle-line {
+    width: 42px;
+    height: 5px;
+    border-radius: 10px;
+    background: #ccc;
+}
+
+.handle-label {
+    font-size: 10px;
+    color: #888;
+}
+
+/* CONTENT */
+
+.sheet-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 5px 17px 20px;
+    overscroll-behavior: contain;
+}
+
+.sheet-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sheet-content::-webkit-scrollbar-thumb {
+    background: #ddd;
+    border-radius: 10px;
+}
+
+.welcome {
+    padding: 8px 2px 15px;
+}
+
+.welcome small {
+    color: #888;
+}
+
+.welcome h2 {
+    margin-top: 5px;
+    font-size: 22px;
+}
+
+.welcome p {
+    margin-top: 5px;
+    color: #777;
+    font-size: 13px;
+}
+
+.location-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.location-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #20a464;
+    flex-shrink: 0;
+}
+
+.destination-dot {
+    background: #e9a900;
+}
+
+.location-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: transparent;
+}
+
+.location-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.small-btn {
+    flex: 1;
+    border: none;
+    background: #f1f1f1;
+    color: #333;
+    padding: 12px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.passenger-section {
+    margin-top: 20px;
+}
+
+.passenger-section label {
+    font-size: 14px;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 9px;
+}
+
+.passenger-select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    background: white;
+    font-size: 14px;
+}
+
+.fare-card {
+    background: #fff9df;
+    border: 1px solid #f4df91;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 17px;
+}
+
+.fare-heading {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.fare-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 10px 0;
+    font-size: 13px;
+    color: #555;
+}
+
+.fare-row.total {
+    border-top: 1px solid #ead78c;
+    padding-top: 12px;
+    color: #222;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.fare-note {
+    font-size: 11px;
+    color: #777;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+.book-btn {
+    width: 100%;
+    border: none;
+    background: #ffcc16;
+    color: #222;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 17px;
+    cursor: pointer;
+}
+
+.book-btn:disabled,
+.small-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.map-help,
+.map-status {
+    font-size: 12px;
+    color: #777;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+.section-title {
+    font-size: 17px;
+    margin: 22px 0 12px;
+}
+
+/* ACTIVE RIDE */
+
+.active-ride-card {
+    display: none;
+    margin-top: 18px;
+    padding: 16px;
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.active-ride-heading {
+    font-size: 17px;
+    margin-bottom: 13px;
+}
+
+.ride-status {
+    background: #fff4cc;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.captain-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.captain-photo {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #eee;
+    border: 1px solid #eee;
+}
+
+.captain-details {
+    min-width: 0;
+}
+
+.captain-details h4 {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.captain-details p {
+    color: #777;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.active-ride-details {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+}
+
+.active-detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    margin: 11px 0;
+    line-height: 1.5;
+}
+
+.active-detail-row span {
+    color: #777;
+}
+
+.active-detail-row strong {
+    text-align: right;
+    max-width: 65%;
+    overflow-wrap: anywhere;
+}
+
+.call-captain-btn {
+    display: none;
+    margin-top: 15px;
+    padding: 14px;
+    background: #ffcc16;
+    color: #222;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.ride-card {
+    background: white;
+    padding: 17px;
+    border: 1px solid #eee;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ride-icon {
+    width: 45px;
+    height: 45px;
+    background: #fff3d1;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.ride-info {
+    flex: 1;
+}
+
+.ride-info h4 {
+    font-size: 14px;
+}
+
+.ride-info p {
+    font-size: 12px;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 72px;
+    background: white;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+}
+
+.nav-item {
+    flex: 1;
+    text-decoration: none;
+    color: #888;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+}
+
+.nav-item span {
+    font-size: 21px;
+}
+
+.nav-item.active {
+    color: #d99b18;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div id="customerMap"></div>
+
+<header class="header">
+    <div class="brand">
+        <div class="logo">P</div>
+        <h1>PICKUP</h1>
+    </div>
+    <a href="notifications.html" class="notification">♧</a>
+</header>
+
+<button class="map-location-btn" id="mapLocationBtn">
+    📍
+</button>
+
+<section class="booking-sheet" id="bookingSheet">
+
+    <button class="sheet-handle" id="sheetHandle"
+        aria-label="Expand or collapse booking panel">
+        <span class="handle-line"></span>
+        <span class="handle-label" id="handleLabel">
+            Swipe up for booking
+        </span>
+    </button>
+
+    <div class="sheet-content" id="sheetContent">
+
+        <section class="welcome">
+            <small>Welcome back,</small>
+            <h2 id="customerName">Customer!</h2>
+            <p>Where would you like to go today?</p>
+        </section>
+
+        <div class="location-title">Book Your Ride</div>
+
+        <div class="location-box">
+            <span class="dot"></span>
+            <input type="text" class="location-input"
+                id="pickupLocation"
+                placeholder="Your pickup location">
+        </div>
+
+        <div class="location-box">
+            <span class="dot destination-dot"></span>
+            <input type="text" class="location-input"
+                id="destination"
+                placeholder="Where do you want to go?">
+        </div>
+
+        <div class="location-actions">
+            <button class="small-btn" id="currentLocationBtn">
+                📍 Current Location
+            </button>
+            <button class="small-btn" id="findDestinationBtn">
+                🔍 Find Destination
+            </button>
+        </div>
+
+        <div class="passenger-section">
+            <label for="passengerCount">Number of Passengers</label>
+            <select id="passengerCount" class="passenger-select">
+                <option value="1">1 Passenger</option>
+                <option value="2">2 Passengers</option>
+                <option value="3">3 Passengers</option>
+            </select>
+        </div>
+
+        <div class="fare-card">
+            <div class="fare-heading">Your Fare Details</div>
+
+            <div class="fare-row">
+                <span>Distance</span>
+                <strong id="fareDistance">-- km</strong>
+            </div>
+
+            <div class="fare-row">
+                <span>Passengers</span>
+                <strong id="farePassengers">1</strong>
+            </div>
+
+            <div class="fare-row">
+                <span>Captain gets (90%)</span>
+                <strong id="captainEarning">₹0.00</strong>
+            </div>
+
+            <div class="fare-row">
+                <span>PICKUP commission (10%)</span>
+                <strong id="pickupCommission">₹0.00</strong>
+            </div>
+
+            <div class="fare-row total">
+                <span>Total Fare</span>
+                <strong id="totalFare">₹0.00</strong>
+            </div>
+
+            <p class="fare-note">
+                ₹100 per passenger for every 7 km.
+                Fare is calculated using road distance.
+            </p>
+        </div>
+
+        <button class="book-btn" id="bookRideBtn">
+            Book a Ride
+        </button>
+
+        <p class="map-status" id="bookingStatus">
+            Select your pickup and destination.
+        </p>
+
+        <!-- ACTIVE RIDE CARD -->
+
+        <div class="active-ride-card" id="activeRideCard">
+
+            <h3 class="active-ride-heading">Your Active Ride</h3>
+
+            <div class="ride-status" id="rideStatusText">
+                Waiting for captain...
+            </div>
+
+            <div class="captain-info">
+
+                <img id="captainPhoto"
+                     class="captain-photo"
+                     src="https://placehold.co/100x100?text=Captain"
+                     alt="Captain">
+
+                <div class="captain-details">
+                    <h4 id="captainName">Waiting for captain</h4>
+                    <p id="captainPhone">
+                        Captain details will appear here.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="active-ride-details">
+
+                <div class="active-detail-row">
+                    <span>Pickup</span>
+                    <strong id="activePickup">--</strong>
+                </div>
+
+                <div class="active-detail-row">
+                    <span>Destination</span>
+                    <strong id="activeDestination">--</strong>
+                </div>
+
+                <div class="active-detail-row">
+                    <span>Passengers</span>
+                    <strong id="activePassengers">--</strong>
+                </div>
+
+                <div class="active-detail-row">
+                    <span>Distance</span>
+                    <strong id="activeDistance">--</strong>
+                </div>
+
+                <div class="active-detail-row">
+                    <span>Total Fare</span>
+                    <strong id="activeFare">--</strong>
+                </div>
+
+                <div class="active-detail-row">
+                    <span>Captain Earnings</span>
+                    <strong id="activeCaptainEarning">--</strong>
+                </div>
+
+            </div>
+
+            <a id="callCaptainBtn"
+               class="call-captain-btn"
+               href="#">
+                📞 Call Captain
+            </a>
+
+        </div>
+
+        <h3 class="section-title">Recent Rides</h3>
+
+        <div class="ride-card">
+            <div class="ride-icon">🚕</div>
+            <div class="ride-info">
+                <h4>No rides yet</h4>
+                <p>Your recent rides will appear here.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<nav class="bottom-nav">
+    <a href="customer-dashboard.html" class="nav-item active">
+        <span>⌂</span>
+        Home
+    </a>
+
+    <a href="customer-rides.html" class="nav-item">
+        <span>🚕</span>
+        Rides
+    </a>
+
+    <a href="customer-profile.html" class="nav-item">
+        <span>♙</span>
+        Profile
+    </a>
+</nav>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script type="module">
+
+import { supabase } from "./supabase.js";
+
+/* CUSTOMER NAME */
+
+const savedName = localStorage.getItem("pickup_name");
+
+if (savedName) {
+    document.getElementById("customerName").textContent =
+        savedName + "!";
+}
+
+/* ELEMENTS */
+
+const bookingSheet = document.getElementById("bookingSheet");
+const sheetHandle = document.getElementById("sheetHandle");
+const handleLabel = document.getElementById("handleLabel");
+
+const pickupInput = document.getElementById("pickupLocation");
+const destinationInput = document.getElementById("destination");
+
+const bookingStatus = document.getElementById("bookingStatus");
+const bookButton = document.getElementById("bookRideBtn");
+
+const currentLocationBtn =
+    document.getElementById("currentLocationBtn");
+
+const findDestinationBtn =
+    document.getElementById("findDestinationBtn");
+
+const passengerCount =
+    document.getElementById("passengerCount");
+
+const mapLocationBtn =
+    document.getElementById("mapLocationBtn");
+
+/* SHUTTLE */
+
+let sheetExpanded = false;
+let touchStartY = 0;
+
+function expandSheet() {
+    sheetExpanded = true;
+    bookingSheet.classList.add("expanded");
+    handleLabel.textContent = "Swipe down to close";
+
+    setTimeout(() => map.invalidateSize(), 350);
+}
+
+function collapseSheet() {
+    sheetExpanded = false;
+    bookingSheet.classList.remove("expanded");
+    handleLabel.textContent = "Swipe up for booking";
+
+    setTimeout(() => map.invalidateSize(), 350);
+}
+
+function toggleSheet() {
+    if (sheetExpanded) collapseSheet();
+    else expandSheet();
+}
+
+sheetHandle.addEventListener("click", toggleSheet);
+
+sheetHandle.addEventListener("touchstart", function(event) {
+    touchStartY = event.touches[0].clientY;
+}, { passive: true });
+
+sheetHandle.addEventListener("touchend", function(event) {
+    const endY = event.changedTouches[0].clientY;
+    const difference = endY - touchStartY;
+
+    if (difference < -35) expandSheet();
+    if (difference > 35) collapseSheet();
+}, { passive: true });
+
+/* LOCATION DATA */
+
+let pickupCoords = null;
+let destinationCoords = null;
+
+let pickupMarker = null;
+let destinationMarker = null;
+let routeLine = null;
+
+let roadDistanceKm = null;
+let routeRequestId = 0;
+
+/* MAP */
+
+const map = L.map("customerMap").setView(
+    [33.731, 75.148],
+    11
+);
+
+L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        attribution: "&copy; OpenStreetMap contributors",
+        maxZoom: 19
+    }
+).addTo(map);
+
+/* FARE */
+
+function money(value) {
+    return "₹" + Number(value).toFixed(2);
+}
+
+function updateFare() {
+
+    const passengers = Number(passengerCount.value);
+
+    document.getElementById("farePassengers").textContent =
+        passengers;
+
+    if (!roadDistanceKm || roadDistanceKm <= 0) {
+
+        document.getElementById("fareDistance").textContent = "-- km";
+        document.getElementById("totalFare").textContent = "₹0.00";
+        document.getElementById("captainEarning").textContent = "₹0.00";
+        document.getElementById("pickupCommission").textContent = "₹0.00";
+
+        return;
+    }
+
+    const total = 100 * (roadDistanceKm / 7) * passengers;
+    const captain = total * 0.90;
+    const commission = total - captain;
+
+    document.getElementById("fareDistance").textContent =
+        roadDistanceKm.toFixed(2) + " km";
+
+    document.getElementById("totalFare").textContent = money(total);
+    document.getElementById("captainEarning").textContent = money(captain);
+    document.getElementById("pickupCommission").textContent = money(commission);
+}
+
+passengerCount.addEventListener("change", updateFare);
+
+/* MARKERS */
+
+function showPickup(lat, lng) {
+
+    pickupCoords = { lat, lng };
+
+    if (pickupMarker) map.removeLayer(pickupMarker);
+
+    pickupMarker = L.marker([lat, lng])
+        .addTo(map)
+        .bindPopup("Your Pickup Location");
+
+    map.setView([lat, lng], 15);
+
+    drawRoute();
+}
+
+function showDestination(lat, lng) {
+
+    destinationCoords = { lat, lng };
+
+    if (destinationMarker) map.removeLayer(destinationMarker);
+
+    destinationMarker = L.marker([lat, lng])
+        .addTo(map)
+        .bindPopup("Your Destination");
+
+    drawRoute();
+}
+
+/* GEOCODING */
+
+async function searchPlace(place) {
+
+    const url =
+        "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" +
+        encodeURIComponent(place);
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error("Location search failed.");
+    }
+
+    const results = await response.json();
+
+    if (!results.length) {
+        throw new Error("Location not found. Try another name.");
+    }
+
+    return {
+        lat: Number(results[0].lat),
+        lng: Number(results[0].lon),
+        name: results[0].display_name
+    };
+}
+
+/* REVERSE GEOCODING */
+
+async function getAddress(lat, lng) {
+
+    const url =
+        "https://nominatim.openstreetmap.org/reverse?format=json&lat=" +
+        lat + "&lon=" + lng;
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error("Could not get address.");
+    }
+
+    const data = await response.json();
+
+    return data.display_name || "Selected map location";
+}
+
+/* CURRENT LOCATION */
+
+function getCurrentLocation() {
+
+    return new Promise((resolve, reject) => {
+
+        if (!navigator.geolocation) {
+            reject(new Error("Location is not supported."));
+            return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+
+            position => resolve({
+                lat: position.coords.latitude,
+                lng: position.coords.longitude
+            }),
+
+            reject,
+
+            {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 5000
+            }
+        );
+    });
+}
+
+async function useCurrentLocation() {
+
+    currentLocationBtn.disabled = true;
+
+    bookingStatus.textContent =
+        "Getting your current location...";
+
+    try {
+
+        const coords = await getCurrentLocation();
+
+        pickupInput.value =
+            await getAddress(coords.lat, coords.lng);
+
+        showPickup(coords.lat, coords.lng);
+
+        bookingStatus.textContent =
+            "Pickup location detected successfully.";
+
+    } catch (error) {
+
+        bookingStatus.textContent =
+            "Location error: " + error.message;
+
+    } finally {
+
+        currentLocationBtn.disabled = false;
+
+    }
+}
+
+currentLocationBtn.addEventListener("click", useCurrentLocation);
+mapLocationBtn.addEventListener("click", useCurrentLocation);
+
+/* FIND DESTINATION */
+
+async function findDestination() {
+
+    const place = destinationInput.value.trim();
+
+    if (!place) {
+        alert("Please enter your destination.");
+        return;
+    }
+
+    findDestinationBtn.disabled = true;
+    bookingStatus.textContent = "Searching destination...";
+
+    try {
+
+        const result = await searchPlace(place);
+
+        destinationInput.value = result.name;
+
+        showDestination(result.lat, result.lng);
+
+        bookingStatus.textContent =
+            "Destination selected successfully.";
+
+        if (pickupCoords) {
+
+            map.fitBounds(
+                L.latLngBounds([
+                    [pickupCoords.lat, pickupCoords.lng],
+                    [result.lat, result.lng]
+                ]),
+                { padding: [35, 35] }
+            );
+
+        } else {
+
+            map.setView([result.lat, result.lng], 14);
+
+        }
+
+    } catch (error) {
+
+        bookingStatus.textContent = error.message;
+        alert(error.message);
+
+    } finally {
+
+        findDestinationBtn.disabled = false;
+
+    }
+}
+
+findDestinationBtn.addEventListener("click", findDestination);
+
+/* MAP DESTINATION */
+
+map.on("click", async function(event) {
+
+    const lat = event.latlng.lat;
+    const lng = event.latlng.lng;
+
+    bookingStatus.textContent =
+        "Getting selected location address...";
+
+    try {
+
+        const address = await getAddress(lat, lng);
+
+        destinationInput.value = address;
+
+        showDestination(lat, lng);
+
+        bookingStatus.textContent =
+            "Destination selected on map.";
+
+    } catch (error) {
+
+        bookingStatus.textContent = error.message;
+
+    }
+});
+
+/* OSRM ROUTE */
+
+async function getDrivingRoute() {
+
+    if (!pickupCoords || !destinationCoords) {
+        throw new Error("Select both locations first.");
+    }
+
+    const url =
+        "https://router.project-osrm.org/route/v1/driving/" +
+        pickupCoords.lng + "," + pickupCoords.lat + ";" +
+        destinationCoords.lng + "," + destinationCoords.lat +
+        "?overview=full&geometries=geojson";
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error("Route service unavailable.");
+    }
+
+    const data = await response.json();
+
+    if (
+        data.code !== "Ok" ||
+        !data.routes ||
+        !data.routes.length
+    ) {
+        throw new Error("No driving route found.");
+    }
+
+    return data.routes[0];
+}
+
+async function drawRoute() {
+
+    if (!pickupCoords || !destinationCoords) {
+        roadDistanceKm = null;
+        updateFare();
+        return;
+    }
+
+    const requestId = ++routeRequestId;
+
+    bookingStatus.textContent =
+        "Calculating road distance...";
+
+    try {
+
+        const route = await getDrivingRoute();
+
+        if (requestId !== routeRequestId) return;
+
+        roadDistanceKm = route.distance / 1000;
+
+        if (routeLine) map.removeLayer(routeLine);
+
+        routeLine = L.geoJSON(route.geometry, {
+            style: {
+                color: "#e9a900",
+                weight: 5,
+                opacity: 0.85
+            }
+        }).addTo(map);
+
+        map.fitBounds(routeLine.getBounds(), {
+            padding: [35, 35]
+        });
+
+        updateFare();
+
+        const duration = Math.round(route.duration / 60);
+
+        bookingStatus.textContent =
+            "Route: " + roadDistanceKm.toFixed(2) +
+            " km • Approx. " + duration + " minutes.";
+
+    } catch (error) {
+
+        if (requestId !== routeRequestId) return;
+
+        roadDistanceKm = null;
+        updateFare();
+
+        bookingStatus.textContent =
+            "Route error: " + error.message;
+    }
+}
+
+/* MANUAL INPUT EDITING */
+
+pickupInput.addEventListener("input", function() {
+
+    pickupCoords = null;
+    roadDistanceKm = null;
+
+    if (pickupMarker) map.removeLayer(pickupMarker);
+    if (routeLine) map.removeLayer(routeLine);
+
+    pickupMarker = null;
+    routeLine = null;
+
+    updateFare();
+});
+
+destinationInput.addEventListener("input", function() {
+
+    destinationCoords = null;
+    roadDistanceKm = null;
+
+    if (destinationMarker) map.removeLayer(destinationMarker);
+    if (routeLine) map.removeLayer(routeLine);
+
+    destinationMarker = null;
+    routeLine = null;
+
+    updateFare();
+});
+
+/* ACTIVE RIDE VARIABLES */
+
+let activeRideId = null;
+let loadingRide = false;
+let activeRideTimer = null;
+let lastPhotoPath = "";
+
+const activeRideCard =
+    document.getElementById("activeRideCard");
+
+function setText(id, value) {
+
+    document.getElementById(id).textContent =
+        value === null || value === undefined || value === ""
+            ? "--"
+            : value;
+}
+
+/* LOAD CUSTOMER RIDE */
+
+async function loadActiveRide() {
+
+    if (loadingRide) return;
+
+    loadingRide = true;
+
+    try {
+
+        const {
+            data: { user },
+            error: authError
+        } = await supabase.auth.getUser();
+
+        if (authError || !user) {
+            activeRideCard.style.display = "none";
+            return;
+        }
+
+        // Get latest customer ride
+
+        let query = supabase
+            .from("rides")
+            .select("id,status,captain_id")
+            .eq("customer_id", user.id)
+            .order("created_at", { ascending: false })
+            .limit(1);
+
+        if (activeRideId) {
+
+            query = supabase
+                .from("rides")
+                .select("id,status,captain_id")
+                .eq("customer_id", user.id)
+                .eq("id", activeRideId)
+                .limit(1);
+
+        }
+
+        const { data: rides, error } = await query;
+
+        if (error) throw error;
+
+        if (!rides || rides.length === 0) {
+            activeRideCard.style.display = "none";
+            return;
+        }
+
+        const ride = rides[0];
+
+        activeRideId = ride.id;
+
+        activeRideCard.style.display = "block";
+
+        // PENDING
+
+        if (ride.status === "pending") {
+
+            setText(
+                "rideStatusText",
+                "⏳ Finding your captain..."
+            );
+
+            setText("captainName", "Waiting for captain");
+
+            setText(
+                "captainPhone",
+                "Captain details will appear after acceptance."
+            );
+
+            document.getElementById("captainPhoto").src =
+                "https://placehold.co/100x100?text=Captain";
+
+            document.getElementById("callCaptainBtn").style.display =
+                "none";
+
+            setText("activePickup", "--");
+            setText("activeDestination", "--");
+
+            return;
+        }
+
+        // CANCELLED
+
+        if (ride.status === "cancelled") {
+
+            setText("rideStatusText", "❌ Ride cancelled");
+
+            document.getElementById("callCaptainBtn").style.display =
+                "none";
+
+            return;
+        }
+
+        // FETCH CAPTAIN DETAILS
+
+        const { data, error: detailError } = await supabase
+            .rpc("get_customer_ride_details", {
+                requested_ride_id: ride.id
+            });
+
+        if (detailError) throw detailError;
+
+        if (!data || !data.length) return;
+
+        const details = data[0];
+
+        // RIDE STATUS
+
+        const statuses = {
+            accepted: "✅ Captain accepted your ride",
+            started: "🚕 Your ride has started",
+            completed: "🏁 Ride completed successfully"
+        };
+
+        setText(
+            "rideStatusText",
+            statuses[details.ride_status] ||
+            details.ride_status
+        );
+
+        // CAPTAIN NAME
+
+        setText(
+            "captainName",
+            details.captain_name || "Captain"
+        );
+
+        // PHONE
+
+        setText(
+            "captainPhone",
+            details.captain_phone || "Phone not available"
+        );
+
+        // PROFILE PHOTO
+
+        const photoElement =
+            document.getElementById("captainPhoto");
+
+        if (
+            details.captain_photo &&
+            details.captain_photo !== lastPhotoPath
+        ) {
+
+            lastPhotoPath = details.captain_photo;
+
+            const {
+                data: photoData,
+                error: photoError
+            } = await supabase.storage
+                .from("Profile-photos")
+                .createSignedUrl(
+                    details.captain_photo,
+                    3600
+                );
+
+            if (!photoError && photoData?.signedUrl) {
+
+                photoElement.src = photoData.signedUrl;
+
+            }
+
+        } else if (!details.captain_photo) {
+
+            photoElement.src =
+                "https://placehold.co/100x100?text=Captain";
+
+            lastPhotoPath = "";
+
+        }
+
+        // CALL CAPTAIN
+
+        const callButton =
+            document.getElementById("callCaptainBtn");
+
+        if (details.captain_phone) {
+
+            callButton.href =
+                "tel:" + details.captain_phone;
+
+            callButton.style.display = "block";
+
+        } else {
+
+            callButton.style.display = "none";
+
+        }
+
+        // RIDE INFORMATION
+
+        setText("activePickup", details.pickup);
+        setText("activeDestination", details.destination);
+
+        setText(
+            "activePassengers",
+            details.passenger_count
+        );
+
+        setText(
+            "activeDistance",
+            details.distance_km + " km"
+        );
+
+        setText(
+            "activeFare",
+            money(Number(details.total_fare))
+        );
+
+        setText(
+            "activeCaptainEarning",
+            money(Number(details.captain_earning))
+        );
+
+    } catch (error) {
+
+        console.error("Active ride error:", error);
+
+        bookingStatus.textContent =
+            "Ride update error: " + error.message;
+
+    } finally {
+
+        loadingRide = false;
+
+    }
+}
+
+/* BOOK RIDE */
+
+async function bookRide() {
+
+    const pickup = pickupInput.value.trim();
+    const destination = destinationInput.value.trim();
+    const passengers = Number(passengerCount.value);
+
+    if (!pickup || !destination) {
+        alert("Please enter pickup and destination.");
+        return;
+    }
+
+    if (![1, 2, 3].includes(passengers)) {
+        alert("Maximum 3 passengers allowed.");
+        return;
+    }
+
+    bookButton.disabled = true;
+
+    bookingStatus.textContent =
+        "Preparing your ride...";
+
+    try {
+
+        const {
+            data: { user },
+            error: authError
+        } = await supabase.auth.getUser();
+
+        if (authError || !user) {
+            throw new Error("Please login again.");
+        }
+
+        // CHECK CUSTOMER ROLE
+
+        const {
+            data: profile,
+            error: profileError
+        } = await supabase
+            .from("profiles")
+            .select("role")
+            .eq("id", user.id)
+            .single();
+
+        if (profileError) throw profileError;
+
+        if (profile.role !== "customer") {
+            throw new Error("Customer account required.");
+        }
+
+        // PREVENT ANOTHER ACTIVE BOOKING
+
+        const { data: existingRides, error: existingError } =
+            await supabase
+                .from("rides")
+                .select("id,status")
+                .eq("customer_id", user.id)
+                .in("status", ["pending", "accepted", "started"])
+                .limit(1);
+
+        if (existingError) throw existingError;
+
+        if (existingRides && existingRides.length > 0) {
+
+            activeRideId = existingRides[0].id;
+
+            await loadActiveRide();
+
+            throw new Error(
+                "You already have an active ride."
+            );
+
+        }
+
+        // RESOLVE PICKUP
+
+        if (!pickupCoords) {
+
+            const result = await searchPlace(pickup);
+
+            pickupCoords = {
+                lat: result.lat,
+                lng: result.lng
+            };
+
+            showPickup(result.lat, result.lng);
+        }
+
+        // RESOLVE DESTINATION
+
+        if (!destinationCoords) {
+
+            const result = await searchPlace(destination);
+
+            destinationCoords = {
+                lat: result.lat,
+                lng: result.lng
+            };
+
+            showDestination(result.lat, result.lng);
+        }
+
+        // FINAL ROUTE
+
+        bookingStatus.textContent =
+            "Calculating final fare...";
+
+        const route = await getDrivingRoute();
+
+        const distanceKm = route.distance / 1000;
+
+        if (!Number.isFinite(distanceKm) || distanceKm <= 0) {
+            throw new Error("Invalid route distance.");
+        }
+
+        // FARE
+
+        const totalFare = Number(
+            (100 * (distanceKm / 7) * passengers).toFixed(2)
+        );
+
+        const captainEarning = Number(
+            (totalFare * 0.90).toFixed(2)
+        );
+
+        const pickupCommission = Number(
+            (totalFare - captainEarning).toFixed(2)
+        );
+
+        // SAVE RIDE
+
+        const {
+            data: bookedRide,
+            error
+        } = await supabase
+            .from("rides")
+            .insert({
+
+                customer_id: user.id,
+
+                pickup_address: pickup,
+                destination_address: destination,
+
+                pickup_lat: pickupCoords.lat,
+                pickup_lng: pickupCoords.lng,
+
+                destination_lat: destinationCoords.lat,
+                destination_lng: destinationCoords.lng,
+
+                passenger_count: passengers,
+                distance_km: Number(distanceKm.toFixed(2)),
+
+                total_fare: totalFare,
+                captain_earning: captainEarning,
+                pickup_commission: pickupCommission,
+
+                status: "pending"
+
+            })
+            .select("id")
+            .single();
+
+        if (error) throw error;
+
+        activeRideId = bookedRide.id;
+
+        roadDistanceKm = distanceKm;
+
+        updateFare();
+
+        // SHOW ACTIVE RIDE
+
+        await loadActiveRide();
+
+        bookingStatus.textContent =
+            "Ride request submitted successfully!";
+
+        alert(
+            "Ride booked successfully!\n\n" +
+            "Distance: " + distanceKm.toFixed(2) + " km\n" +
+            "Passengers: " + passengers + "\n" +
+            "Total Fare: " + money(totalFare) + "\n" +
+            "Captain: " + money(captainEarning) + "\n" +
+            "PICKUP: " + money(pickupCommission)
+        );
+
+        collapseSheet();
+
+    } catch (error) {
+
+        console.error("Booking error:", error);
+
+        bookingStatus.textContent =
+            "Booking failed: " + error.message;
+
+        alert("Ride booking failed: " + error.message);
+
+    } finally {
+
+        bookButton.disabled = false;
+
+    }
+}
+
+bookButton.addEventListener("click", bookRide);
+
+/* INITIALIZE */
+
+loadActiveRide();
+
+activeRideTimer = setInterval(
+    loadActiveRide,
+    5000
+);
+
+useCurrentLocation();
+
+setTimeout(() => {
+    map.invalidateSize();
+}, 700);
+
+updateFare();
+
+</script>
+
+</body>
+</html>

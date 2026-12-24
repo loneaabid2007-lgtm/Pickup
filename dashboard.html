@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PICKUP - Dashboard</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fff;
+  color: #111;
+  overflow: hidden;
+}
+
+.app {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 70px;
+}
+
+/* MAP */
+
+.map-area {
+  height: 45%;
+  min-height: 280px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  background: #e8edf0;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background: #e8edf0;
+}
+
+/* PROFILE TAG */
+
+.profile-tag {
+  position: absolute;
+  top: 18px;
+  left: 16px;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #111;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.profile-tag svg {
+  width: 17px;
+  color: #ffcf00;
+}
+
+/* LOCATION BUTTON */
+
+.locate-btn {
+  position: absolute;
+  bottom: 35px;
+  right: 15px;
+  z-index: 500;
+  background: white;
+  border: none;
+  padding: 12px 17px;
+  border-radius: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+  cursor: pointer;
+}
+
+.locate-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* MAP STATUS */
+
+.map-status {
+  position: absolute;
+  bottom: 38px;
+  left: 15px;
+  z-index: 500;
+  background: white;
+  border-radius: 20px;
+  padding: 9px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  max-width: 55%;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
+
+/* DASHBOARD */
+
+.dashboard {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  position: relative;
+  z-index: 2;
+  margin-top: -22px;
+  background: white;
+  border-radius: 25px 25px 0 0;
+  padding: 27px 21px 35px;
+  box-shadow: 0 -5px 20px rgba(0,0,0,0.07);
+}
+
+.heading {
+  font-size: 21px;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+
+/* SEARCH */
+
+.search-box {
+  width: 100%;
+  height: 53px;
+  border: 1.5px solid #ddd;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 12px;
+  transition: 0.2s;
+}
+
+.search-box:focus-within {
+  border-color: #f5c400;
+  box-shadow: 0 0 0 3px rgba(245,196,0,0.12);
+}
+
+.search-box svg {
+  width: 21px;
+  height: 21px;
+  color: #777;
+  flex-shrink: 0;
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #111;
+}
+
+.search-box input::placeholder {
+  color: #999;
+}
+
+/* TIP */
+
+.tip {
+  margin-top: 13px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #777;
+}
+
+/* BOOK BUTTON */
+
+.book-btn {
+  width: 100%;
+  margin-top: 20px;
+  height: 53px;
+  border: none;
+  border-radius: 14px;
+  background: #111;
+  color: #ffcf00;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.book-btn:active {
+  transform: scale(0.97);
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-navigation {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: calc(70px + env(safe-area-inset-bottom));
+  padding: 0 10px env(safe-area-inset-bottom);
+  background: #fff;
+  border-top: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 2000;
+  box-shadow: 0 -4px 15px rgba(0,0,0,0.06);
+}
+
+.nav-item {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  color: #999;
+  font-size: 11px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.nav-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-icon svg {
+  width: 23px;
+  height: 23px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-item.active {
+  color: #d5a900;
+}
+
+.nav-item.active .nav-icon {
+  background: #fff5cf;
+  border-radius: 9px;
+  width: 42px;
+}
+
+.nav-item:active {
+  transform: scale(0.94);
+}
+
+/* MOBILE */
+
+.leaflet-control-attribution {
+  font-size: 9px !important;
+}
+
+@media (max-height: 650px) {
+  .map-area {
+    height: 42%;
+    min-height: 240px;
+  }
+
+  .dashboard {
+    padding-top: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- MAP -->
+
+  <section class="map-area">
+
+    <div id="map"></div>
+
+    <div class="profile-tag">
+      <svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2">
+        <path d="M12 2v20M2 12h20"/>
+      </svg>
+
+      <span id="profileName">Welcome to PICKUP</span>
+    </div>
+
+    <div class="map-status" id="locationStatus">
+      Map ready
+    </div>
+
+    <button class="locate-btn" onclick="locateUser()">
+      <svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="9"/>
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+      </svg>
+      Locate Me
+    </button>
+
+  </section>
+
+  <!-- DASHBOARD CONTENT -->
+
+  <main class="dashboard">
+
+    <h2 class="heading">
+      Where do you want to go?
+    </h2>
+
+    <div class="search-box">
+
+      <svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.3-4.3"/>
+      </svg>
+
+      <input
+        type="text"
+        id="destination"
+        placeholder="Search destination..."
+      >
+
+    </div>
+
+    <p class="tip">
+      Enter your destination and confirm it on the Ride screen.
+    </p>
+
+    <button class="book-btn" onclick="bookRide()">
+      Book Your Ride
+    </button>
+
+  </main>
+
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-navigation">
+
+  <!-- HOME -->
+
+  <a href="dashboard.html" class="nav-item active">
+
+    <span class="nav-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="m3 10 9-7 9 7"/>
+        <path d="M5 9v12h14V9"/>
+        <path d="M9 21v-7h6v7"/>
+      </svg>
+    </span>
+
+    <small>Home</small>
+
+  </a>
+
+  <!-- RIDE -->
+
+  <a href="rides.html" class="nav-item">
+
+    <span class="nav-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M5 17h14l1-7-3-5H7l-3 5z"/>
+        <path d="M4 10h16"/>
+        <circle cx="7.5" cy="17.5" r="2"/>
+        <circle cx="16.5" cy="17.5" r="2"/>
+      </svg>
+    </span>
+
+    <small>Ride</small>
+
+  </a>
+
+  <!-- PROFILE -->
+
+  <a href="profile.html" class="nav-item">
+
+    <span class="nav-icon">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>
+      </svg>
+    </span>
+
+    <small>Profile</small>
+
+  </a>
+
+</nav>
+
+<!-- LEAFLET -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+// PROFILE
+
+const profileName = localStorage.getItem("pickup_name");
+
+if (profileName) {
+  document.getElementById("profileName").textContent = profileName;
+}
+
+// MAP STATUS
+
+const locationStatus = document.getElementById("locationStatus");
+
+// INITIAL MAP
+
+const map = L.map("map").setView([34.0837, 74.7973], 11);
+
+// MAP TILES
+
+L.tileLayer(
+  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors'
+  }
+).addTo(map);
+
+// MAP MARKERS
+
+let userMarker = null;
+let accuracyCircle = null;
+
+// LOCATION
+
+function locateUser() {
+
+  if (!navigator.geolocation) {
+    locationStatus.textContent = "Location not supported";
+    return;
+  }
+
+  locationStatus.textContent = "Finding your location...";
+
+  navigator.geolocation.getCurrentPosition(
+
+    function(position) {
+
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
+      const accuracy = position.coords.accuracy;
+
+      map.setView([lat, lng], 16);
+
+      if (userMarker) {
+        map.removeLayer(userMarker);
+      }
+
+      if (accuracyCircle) {
+        map.removeLayer(accuracyCircle);
+      }
+
+      userMarker = L.marker([lat, lng])
+        .addTo(map)
+        .bindPopup("You are here")
+        .openPopup();
+
+      accuracyCircle = L.circle([lat, lng], {
+        radius: accuracy,
+        color: "#e0b000",
+        fillColor: "#ffcf00",
+        fillOpacity: 0.12,
+        weight: 1
+      }).addTo(map);
+
+      locationStatus.textContent = "Your location detected";
+
+    },
+
+    function(error) {
+
+      if (error.code === 1) {
+        locationStatus.textContent = "Please allow location access";
+      } else {
+        locationStatus.textContent = "Location unavailable. Try again.";
+      }
+
+    },
+
+    {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 0
+    }
+
+  );
+}
+
+// BOOK RIDE
+
+function bookRide() {
+
+  const destination = document
+    .getElementById("destination")
+    .value.trim();
+
+  if (!destination) {
+    alert("Please enter your destination first.");
+    return;
+  }
+
+  localStorage.setItem("pickup_destination", destination);
+
+  window.location.href = "ride.html";
+
+}
+
+</script>
+
+</body>
+</html>

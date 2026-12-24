@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PICKUP - Profile</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f6f8;
+    color: #222;
+    padding-bottom: 95px;
+}
+
+.header {
+    background: white;
+    padding: 22px 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #dda51f;
+    color: white;
+    font-size: 35px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.brand h1 {
+    font-size: 27px;
+    letter-spacing: 1px;
+}
+
+.intro {
+    padding: 27px 20px 20px;
+}
+
+.intro small {
+    color: #999;
+    font-size: 13px;
+}
+
+.intro h2 {
+    font-size: 30px;
+    margin: 7px 0;
+}
+
+.intro p {
+    color: #777;
+    font-size: 13px;
+}
+
+.container {
+    padding: 0 16px;
+}
+
+.profile-card {
+    background: white;
+    padding: 18px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 23px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.profile-photo {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #eee;
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-info h3 {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.profile-info p {
+    color: #888;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.edit-btn {
+    border: none;
+    background: #fff2d4;
+    color: #a8750a;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.section-heading {
+    font-size: 17px;
+    margin: 20px 3px 12px;
+}
+
+.settings-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #292929;
+    padding: 17px 15px;
+    border-bottom: 1px solid #f0f0f0;
+    gap: 13px;
+    cursor: pointer;
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    background: #fff4dc;
+    color: #bd8613;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+}
+
+.setting-text {
+    flex: 1;
+    font-size: 14px;
+}
+
+.arrow {
+    color: #aaa;
+    font-size: 20px;
+}
+
+.admin-item {
+    background: #fffaf0;
+}
+
+.admin-item .setting-icon {
+    background: #f9e7b8;
+}
+
+.owner-label {
+    color: #a8750a;
+    font-size: 10px;
+    font-weight: bold;
+    background: #fff0cb;
+    padding: 5px 8px;
+    border-radius: 20px;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 72px;
+    background: white;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding-bottom: env(safe-area-inset-bottom);
+    z-index: 1000;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #888;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    flex: 1;
+}
+
+.nav-item span {
+    font-size: 21px;
+}
+
+.nav-item.active {
+    color: #d99b18;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">
+        <div class="logo">P</div>
+        <h1>PICKUP</h1>
+    </div>
+</header>
+
+<section class="intro">
+    <small>A little about you</small>
+    <h2>Your Profile</h2>
+    <p>Your details. Your preferences. Your pickup.</p>
+</section>
+
+<main class="container">
+
+    <div class="profile-card">
+        <img
+            id="profilePhoto"
+            class="profile-photo"
+            src="https://placehold.co/100x100?text=User"
+            alt="Profile photo"
+        >
+
+        <div class="profile-info">
+            <h3 id="profileName">Welcome to PICKUP</h3>
+            <p id="accountType">Customer / Captain</p>
+        </div>
+
+        <button class="edit-btn" onclick="editProfile()">
+            Edit Profile
+        </button>
+    </div>
+
+    <h3 class="section-heading">Your Settings</h3>
+
+    <div class="settings-card">
+
+        <a href="notifications.html" class="setting-item">
+            <span class="setting-icon">🔔</span>
+            <span class="setting-text">Notification</span>
+            <span class="arrow">›</span>
+        </a>
+
+        <a href="language.html" class="setting-item">
+            <span class="setting-icon">文</span>
+            <span class="setting-text">Language Settings</span>
+            <span class="arrow">›</span>
+        </a>
+
+        <a href="help.html" class="setting-item">
+            <span class="setting-icon">?</span>
+            <span class="setting-text">Help and Support</span>
+            <span class="arrow">›</span>
+        </a>
+
+        <a href="about.html" class="setting-item">
+            <span class="setting-icon">i</span>
+            <span class="setting-text">About PICKUP</span>
+            <span class="arrow">›</span>
+        </a>
+
+        <a href="#" onclick="openAdmin(event)" class="setting-item admin-item">
+            <span class="setting-icon">♜</span>
+            <span class="setting-text">Admin Panel</span>
+            <span class="owner-label">OWNER ONLY</span>
+            <span class="arrow">›</span>
+        </a>
+
+    </div>
+
+    <h3 class="section-heading">Legal Information</h3>
+
+    <div class="settings-card">
+
+        <a href="privacy-policy.html" class="setting-item">
+            <span class="setting-icon">♧</span>
+            <span class="setting-text">Privacy Policy</span>
+            <span class="arrow">›</span>
+        </a>
+
+        <a href="terms.html" class="setting-item">
+            <span class="setting-icon">▤</span>
+            <span class="setting-text">Terms and Conditions</span>
+            <span class="arrow">›</span>
+        </a>
+
+    </div>
+
+    <h3 class="section-heading">Account Settings</h3>
+
+    <div class="settings-card">
+
+        <a href="change-password.html" class="setting-item">
+            <span class="setting-icon">♙</span>
+            <span class="setting-text">Change Password</span>
+            <span class="arrow">›</span>
+        </a>
+
+        <a href="delete-account.html" class="setting-item">
+            <span class="setting-icon">⌫</span>
+            <span class="setting-text">Delete Account</span>
+            <span class="arrow">›</span>
+        </a>
+
+    </div>
+
+</main>
+
+<nav class="bottom-nav">
+
+    <a href="dashboard.html" class="nav-item">
+        <span>⌂</span>
+        Home
+    </a>
+
+    <a href="rides.html" class="nav-item">
+        <span>🚕</span>
+        Ride
+    </a>
+
+    <a href="profile.html" class="nav-item active">
+        <span>♙</span>
+        Profile
+    </a>
+
+</nav>
+
+<script>
+function loadProfile() {
+    const savedName = localStorage.getItem("pickup_name");
+    const savedPhoto = localStorage.getItem("pickup_photo");
+    const savedRole = localStorage.getItem("pickup_role");
+
+    if (savedName) {
+        document.getElementById("profileName").textContent = savedName;
+    }
+
+    if (savedPhoto) {
+        document.getElementById("profilePhoto").src = savedPhoto;
+    }
+
+    if (savedRole) {
+        document.getElementById("accountType").textContent =
+            savedRole.charAt(0).toUpperCase() + savedRole.slice(1);
+    }
+}
+
+function editProfile() {
+    const newName = prompt(
+        "Enter your profile name:",
+        localStorage.getItem("pickup_name") || ""
+    );
+
+    if (newName === null) return;
+
+    if (newName.trim() !== "") {
+        localStorage.setItem("pickup_name", newName.trim());
+        loadProfile();
+        alert("Profile name updated.");
+    }
+}
+
+function openAdmin(event) {
+    event.preventDefault();
+
+    // Backend authorization will be added later.
+    const role = localStorage.getItem("pickup_role");
+
+    if (role === "admin") {
+        window.location.href = "admin.html";
+    } else {
+        alert("Access denied. Admin access is only for the PICKUP owner.");
+    }
+}
+
+loadProfile();
+</script>
+
+</body>
+</html>

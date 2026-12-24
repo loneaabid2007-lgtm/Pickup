@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffcc16">
+<title>PICKUP - Help & Support</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f5f5;
+    color: #222;
+}
+
+header {
+    background: #ffcc16;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.back {
+    border: none;
+    background: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px 15px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 14px 0 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+    background: white;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #ffcc16;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: #ffcc16;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 17px;
+}
+
+.ticket {
+    border: 1px solid #eee;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.ticket h4 {
+    margin-bottom: 8px;
+}
+
+.ticket p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ticket small {
+    display: block;
+    color: #999;
+    margin-top: 10px;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #fff3cd;
+    color: #856404;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.status.resolved {
+    background: #e2f7e9;
+    color: #16823b;
+}
+
+.empty {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+
+#message {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <button class="back" onclick="history.back()">←</button>
+    <h2>Help & Support</h2>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h3>How can we help you?</h3>
+
+        <p class="description">
+            Tell us about your problem. Our support team can review
+            your request through the PICKUP support system.
+        </p>
+
+        <form id="supportForm">
+
+            <label>Problem Category</label>
+            <select id="category" required>
+                <option value="Ride Issue">Ride Issue</option>
+                <option value="Payment Issue">Payment Issue</option>
+                <option value="Account Issue">Account Issue</option>
+                <option value="Captain Issue">Captain Issue</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Subject</label>
+            <input
+                type="text"
+                id="subject"
+                maxlength="100"
+                placeholder="Enter problem subject"
+                required
+            >
+
+            <label>Describe Your Problem</label>
+            <textarea
+                id="description"
+                maxlength="2000"
+                placeholder="Explain your issue..."
+                required
+            ></textarea>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                Submit Request
+            </button>
+
+            <div id="message"></div>
+
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>My Support Requests</h3>
+
+        <div id="ticketList">
+            <p class="empty">Loading requests...</p>
+        </div>
+    </div>
+
+</div>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+
+function formatDate(value) {
+    return new Date(value).toLocaleString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+async function initialize() {
+
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error || !data.session) {
+        location.href = "login.html";
+        return;
+    }
+
+    currentUser = data.session.user;
+
+    const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", currentUser.id)
+        .single();
+
+    if (profileError ||
+        !["customer", "captain"].includes(profile?.role)) {
+        alert("Account verification failed.");
+        location.href = "login.html";
+        return;
+    }
+
+    await loadTickets();
+}
+
+async function loadTickets() {
+
+    const { data, error } = await supabase
+        .from("support_tickets")
+        .select("*")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error(error);
+        $("ticketList").innerHTML =
+            '<p class="empty">Could not load support requests.</p>';
+        return;
+    }
+
+    const tickets = data || [];
+
+    if (tickets.length === 0) {
+        $("ticketList").innerHTML =
+            '<p class="empty">You have not submitted any requests yet.</p>';
+        return;
+    }
+
+    $("ticketList").innerHTML = "";
+
+    tickets.forEach(ticket => {
+
+        const div = document.createElement("div");
+        div.className = "ticket";
+
+        const heading = document.createElement("h4");
+        heading.textContent = ticket.subject;
+
+        const category = document.createElement("p");
+        category.textContent = "Category: " + ticket.category;
+
+        const message = document.createElement("p");
+        message.textContent = ticket.message;
+
+        const status = document.createElement("span");
+        status.className = "status" +
+            (ticket.status === "resolved" ? " resolved" : "");
+
+        status.textContent =
+            ticket.status.replace("_", " ").toUpperCase();
+
+        const date = document.createElement("small");
+        date.textContent = formatDate(ticket.created_at);
+
+        div.append(heading, category, message, status, date);
+
+        $("ticketList").appendChild(div);
+    });
+}
+
+$("supportForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (!currentUser) return;
+
+    const category = $("category").value;
+    const subject = $("subject").value.trim();
+    const message = $("description").value.trim();
+
+    if (!subject || !message) {
+        $("message").textContent = "Please fill in all fields.";
+        return;
+    }
+
+    $("submitBtn").disabled = true;
+    $("submitBtn").textContent = "Submitting...";
+
+    const { error } = await supabase
+        .from("support_tickets")
+        .insert({
+            user_id: currentUser.id,
+            category,
+            subject,
+            message
+        });
+
+    $("submitBtn").disabled = false;
+    $("submitBtn").textContent = "Submit Request";
+
+    if (error) {
+        console.error(error);
+        $("message").style.color = "red";
+        $("message").textContent = error.message;
+        return;
+    }
+
+    $("message").style.color = "green";
+    $("message").textContent =
+        "Your support request has been submitted!";
+
+    $("supportForm").reset();
+
+    await loadTickets();
+});
+
+initialize();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffcc16">
+<title>PICKUP - My Earnings</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f5f5;
+    color: #222;
+    padding-bottom: 30px;
+}
+
+header {
+    background: #ffcc16;
+    padding: 20px 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.back {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.header-title h1 {
+    font-size: 21px;
+}
+
+.header-title p {
+    font-size: 13px;
+    margin-top: 4px;
+    color: #444;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 18px;
+}
+
+.summary-card {
+    background: #222;
+    color: white;
+    padding: 23px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+}
+
+.summary-card p {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.summary-card h2 {
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.summary-card small {
+    color: #ccc;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 18px;
+    border-radius: 13px;
+    box-shadow: 0 2px 7px #00000008;
+}
+
+.stat-card .icon {
+    font-size: 24px;
+}
+
+.stat-card h3 {
+    font-size: 22px;
+    margin: 12px 0 5px;
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: #777;
+}
+
+.section-title {
+    font-size: 18px;
+    margin: 22px 0 12px;
+}
+
+.ride-list {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.ride-item {
+    padding: 17px;
+    border-bottom: 1px solid #eee;
+}
+
+.ride-item:last-child {
+    border-bottom: none;
+}
+
+.ride-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.ride-amount {
+    font-size: 18px;
+    font-weight: bold;
+    color: #16833d;
+}
+
+.ride-status {
+    color: #16833d;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.route {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #555;
+}
+
+.ride-details {
+    color: #888;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px 15px;
+    color: #888;
+    font-size: 14px;
+}
+
+.refresh-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #ffcc16;
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: 18px;
+    cursor: pointer;
+}
+
+.message {
+    text-align: center;
+    color: #d93025;
+    font-size: 13px;
+    margin: 12px 0;
+    line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <button class="back" onclick="history.back()">←</button>
+
+    <div class="header-title">
+        <h1>My Earnings</h1>
+        <p>Track your driving income</p>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="summary-card">
+        <p>Today's Earnings</p>
+        <h2 id="todayEarnings">₹0</h2>
+        <small>Your earnings from completed rides today</small>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="icon">💰</div>
+            <h3 id="totalEarnings">₹0</h3>
+            <p>Total Earnings</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon">🚕</div>
+            <h3 id="completedCount">0</h3>
+            <p>Completed Rides</p>
+        </div>
+
+    </div>
+
+    <h3 class="section-title">Completed Ride History</h3>
+
+    <div class="ride-list" id="rideList">
+
+        <div class="empty">Loading earnings...</div>
+
+    </div>
+
+    <div class="message" id="message"></div>
+
+    <button class="refresh-btn" id="refreshBtn">
+        ↻ Refresh Earnings
+    </button>
+
+</div>
+
+<script type="module">
+
+import { supabase } from "./supabase.js";
+
+const $ = (id) => document.getElementById(id);
+
+let captainId = null;
+
+function money(value) {
+    return "₹" + Number(value || 0).toLocaleString("en-IN", {
+        maximumFractionDigits: 2
+    });
+}
+
+function formatDate(value) {
+    if (!value) return "Date unavailable";
+
+    return new Date(value).toLocaleString("en-IN", {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "Asia/Kolkata"
+    });
+}
+
+// CHECK CAPTAIN LOGIN
+
+async function checkCaptain() {
+
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error) throw error;
+
+    const user = data.session?.user;
+
+    if (!user) {
+        window.location.replace("login.html");
+        return false;
+    }
+
+    const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("role, driver_status")
+        .eq("id", user.id)
+        .single();
+
+    if (profileError) throw profileError;
+
+    if (
+        profile.role !== "captain" ||
+        profile.driver_status !== "approved"
+    ) {
+        alert("Approved captain access required.");
+        window.location.replace("login.html");
+        return false;
+    }
+
+    captainId = user.id;
+
+    return true;
+}
+
+// LOAD EARNINGS SUMMARY
+
+async function loadSummary() {
+
+    const { data, error } = await supabase.rpc(
+        "get_captain_earnings_stats"
+    );
+
+    if (error) throw error;
+
+    const stats = data?.[0];
+
+    if (!stats) {
+        throw new Error("Earnings information unavailable.");
+    }
+
+    $("todayEarnings").textContent =
+        money(stats.today_earnings);
+
+    $("totalEarnings").textContent =
+        money(stats.total_earnings);
+
+    $("completedCount").textContent =
+        stats.completed_count || 0;
+}
+
+// LOAD COMPLETED RIDE HISTORY
+
+async function loadHistory() {
+
+    const { data, error } = await supabase
+        .from("rides")
+        .select(`
+            id,
+            pickup_address,
+            destination_address,
+            passenger_count,
+            distance_km,
+            captain_earning,
+            completed_at
+        `)
+        .eq("captain_id", captainId)
+        .eq("status", "completed")
+        .order("completed_at", {
+            ascending: false
+        });
+
+    if (error) throw error;
+
+    const rideList = $("rideList");
+
+    rideList.replaceChildren();
+
+    if (!data || data.length === 0) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "empty";
+        empty.textContent =
+            "No completed rides yet. Your earnings will appear here.";
+
+        rideList.appendChild(empty);
+
+        return;
+    }
+
+    data.forEach(ride => {
+
+        const item = document.createElement("div");
+
+        item.className = "ride-item";
+
+        const top = document.createElement("div");
+        top.className = "ride-top";
+
+        const amount = document.createElement("div");
+        amount.className = "ride-amount";
+        amount.textContent = money(ride.captain_earning);
+
+        const status = document.createElement("div");
+        status.className = "ride-status";
+        status.textContent = "✓ Completed";
+
+        top.append(amount, status);
+
+        const route = document.createElement("div");
+        route.className = "route";
+
+        const pickup = document.createElement("div");
+        pickup.textContent = "📍 " + (ride.pickup_address || "Pickup unavailable");
+
+        const destination = document.createElement("div");
+        destination.textContent = "🏁 " + (ride.destination_address || "Destination unavailable");
+
+        route.append(pickup, destination);
+
+        const details = document.createElement("div");
+        details.className = "ride-details";
+
+        details.textContent =
+            (ride.passenger_count || 1) + " passengers • " +
+            (ride.distance_km || 0) + " km • " +
+            formatDate(ride.completed_at);
+
+        item.append(top, route, details);
+
+        rideList.appendChild(item);
+    });
+}
+
+// LOAD EVERYTHING
+
+async function loadEarnings() {
+
+    const button = $("refreshBtn");
+
+    button.disabled = true;
+    button.textContent = "Loading...";
+
+    $("message").textContent = "";
+
+    try {
+
+        const allowed = await checkCaptain();
+
+        if (!allowed) return;
+
+        await loadSummary();
+        await loadHistory();
+
+    } catch (error) {
+
+        console.error("Earnings error:", error);
+
+        $("message").textContent =
+            error.message || "Unable to load earnings.";
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "↻ Refresh Earnings";
+    }
+}
+
+$("refreshBtn").addEventListener("click", loadEarnings);
+
+loadEarnings();
+
+</script>
+
+</body>
+</html>

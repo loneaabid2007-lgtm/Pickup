@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffcc16">
+<title>PICKUP - Verification Status</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f5f5;
+    color: #222;
+}
+
+header {
+    background: #ffcc16;
+    padding: 20px 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.back {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+header h1 {
+    font-size: 21px;
+}
+
+.container {
+    max-width: 550px;
+    margin: auto;
+    padding: 20px 16px;
+}
+
+.card {
+    background: white;
+    padding: 24px 20px;
+    border-radius: 15px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px #00000008;
+    text-align: center;
+}
+
+.icon {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #fff4cc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin: 0 auto 18px;
+}
+
+.card h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 12px 0 16px;
+}
+
+.pending {
+    background: #fff1cc;
+    color: #a66b00;
+}
+
+.approved {
+    background: #dff5e5;
+    color: #16833d;
+}
+
+.rejected {
+    background: #ffe3e3;
+    color: #d93025;
+}
+
+.info-card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+}
+
+.info-card h3 {
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-row span:first-child {
+    color: #777;
+}
+
+.info-row span:last-child {
+    font-weight: bold;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.support-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: #ffcc16;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    color: #222;
+    margin-top: 15px;
+}
+
+.message {
+    text-align: center;
+    font-size: 14px;
+    color: #d93025;
+    margin: 15px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <button class="back" onclick="history.back()">←</button>
+    <h1>Verification Status</h1>
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="icon" id="statusIcon">⏳</div>
+
+        <h2 id="statusTitle">Checking Status...</h2>
+
+        <div class="status-badge pending" id="statusBadge">
+            Loading...
+        </div>
+
+        <p id="statusDescription">
+            Please wait while we check your verification information.
+        </p>
+
+    </div>
+
+    <div class="info-card">
+
+        <h3>Captain Information</h3>
+
+        <div class="info-row">
+            <span>Captain Name</span>
+            <span id="captainName">Loading...</span>
+        </div>
+
+        <div class="info-row">
+            <span>Email</span>
+            <span id="captainEmail">Loading...</span>
+        </div>
+
+        <div class="info-row">
+            <span>Phone</span>
+            <span id="captainPhone">Loading...</span>
+        </div>
+
+    </div>
+
+    <div class="info-card">
+
+        <h3>Verification Information</h3>
+
+        <p id="verificationMessage">
+            Your verification information will appear here.
+        </p>
+
+        <a href="help.html" class="support-btn">
+            Contact Support
+        </a>
+
+    </div>
+
+    <div class="message" id="errorMessage"></div>
+
+</div>
+
+<script type="module">
+
+import { supabase } from "./supabase.js";
+
+const $ = (id) => document.getElementById(id);
+
+// LOAD VERIFICATION STATUS
+
+async function loadVerification() {
+
+    try {
+
+        const { data: sessionData, error: sessionError } =
+            await supabase.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        const user = sessionData.session?.user;
+
+        if (!user) {
+            window.location.replace("login.html");
+            return;
+        }
+
+        const { data, error } = await supabase
+            .from("profiles")
+            .select("full_name, email, phone, role, driver_status")
+            .eq("id", user.id)
+            .single();
+
+        if (error) throw error;
+
+        if (data.role !== "captain") {
+            window.location.replace("login.html");
+            return;
+        }
+
+        $("captainName").textContent =
+            data.full_name || "Not available";
+
+        $("captainEmail").textContent =
+            data.email || user.email || "Not available";
+
+        $("captainPhone").textContent =
+            data.phone || "Not available";
+
+        const status = (data.driver_status || "pending").toLowerCase();
+
+        const badge = $("statusBadge");
+        const icon = $("statusIcon");
+
+        badge.className = "status-badge";
+
+        if (status === "approved") {
+
+            icon.textContent = "✓";
+
+            $("statusTitle").textContent =
+                "Congratulations!";
+
+            badge.textContent = "Approved";
+            badge.classList.add("approved");
+
+            $("statusDescription").textContent =
+                "Your captain account has been approved. You can access captain services.";
+
+            $("verificationMessage").textContent =
+                "Your verification is approved. Please continue to follow PICKUP rules and applicable transport requirements.";
+
+        } else if (status === "rejected") {
+
+            icon.textContent = "✕";
+
+            $("statusTitle").textContent =
+                "Verification Rejected";
+
+            badge.textContent = "Rejected";
+            badge.classList.add("rejected");
+
+            $("statusDescription").textContent =
+                "Your captain verification has been rejected. Contact support for further information.";
+
+            $("verificationMessage").textContent =
+                "Please contact PICKUP support to understand the next steps.";
+
+        } else if (status === "pending") {
+
+            icon.textContent = "⏳";
+
+            $("statusTitle").textContent =
+                "Under Review";
+
+            badge.textContent = "Pending";
+            badge.classList.add("pending");
+
+            $("statusDescription").textContent =
+                "Your captain application is waiting for verification.";
+
+            $("verificationMessage").textContent =
+                "Our verification process is pending. Please wait for an update.";
+
+        } else {
+
+            icon.textContent = "ℹ️";
+
+            $("statusTitle").textContent =
+                "Status Unavailable";
+
+            badge.textContent = "Unknown";
+            badge.classList.add("pending");
+
+            $("statusDescription").textContent =
+                "Your verification status could not be identified.";
+
+            $("verificationMessage").textContent =
+                "Please contact support for assistance.";
+        }
+
+        localStorage.setItem("pickup_driver_status", status);
+
+    } catch (error) {
+
+        console.error("Verification error:", error);
+
+        $("errorMessage").textContent =
+            error.message || "Unable to load verification status.";
+    }
+}
+
+loadVerification();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PICKUP - Rides</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f6f8;
+    color: #202124;
+    padding-bottom: 90px;
+}
+
+.header {
+    background: #fff;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.header h2 {
+    color: #d99b18;
+    font-size: 25px;
+}
+
+.header p {
+    color: #777;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.container {
+    padding: 18px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 13px;
+    margin-bottom: 22px;
+}
+
+.search-box span {
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 15px;
+    background: transparent;
+}
+
+.section-title {
+    font-size: 18px;
+    margin-bottom: 13px;
+}
+
+.customer-card {
+    background: white;
+    border-radius: 14px;
+    padding: 17px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.customer-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fff0cd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b47b08;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.customer-top h3 {
+    font-size: 16px;
+}
+
+.customer-top p {
+    color: #777;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.detail {
+    padding: 11px 0;
+    border-top: 1px solid #eee;
+}
+
+.detail small {
+    color: #888;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.detail strong {
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.booking-card {
+    background: white;
+    border-radius: 14px;
+    padding: 17px;
+    margin-top: 10px;
+}
+
+.booking-card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.booking-status {
+    display: inline-block;
+    background: #fff3d6;
+    color: #a36c00;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.empty {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 14px;
+    text-align: center;
+    color: #777;
+    line-height: 1.7;
+}
+
+.empty h3 {
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 72px;
+    background: white;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding-bottom: env(safe-area-inset-bottom);
+    z-index: 1000;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #888;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    flex: 1;
+}
+
+.nav-item span {
+    font-size: 21px;
+}
+
+.nav-item.active {
+    color: #d99b18;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <h2>PICKUP</h2>
+    <p>Captain Ride Dashboard</p>
+</header>
+
+<main class="container">
+
+    <div class="search-box">
+        <span>⌕</span>
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search customer or destination..."
+        >
+    </div>
+
+    <h3 class="section-title">Customer Details</h3>
+
+    <div id="customerList">
+        <div class="empty">
+            <h3>No Customer Found</h3>
+            Customer booking details will appear here
+            when the backend is connected.
+        </div>
+    </div>
+
+    <h3 class="section-title">Booking</h3>
+
+    <div class="booking-card">
+        <p>
+            Customer ride requests and booking information
+            will appear in this section.
+        </p>
+        <span class="booking-status">Waiting for bookings</span>
+    </div>
+
+</main>
+
+<nav class="bottom-nav">
+
+    <a href="dashboard.html" class="nav-item">
+        <span>⌂</span>
+        Home
+    </a>
+
+    <a href="rides.html" class="nav-item active">
+        <span>🚕</span>
+        Ride
+    </a>
+
+    <a href="profile.html" class="nav-item">
+        <span>♙</span>
+        Profile
+    </a>
+
+</nav>
+
+<script>
+const searchInput = document.getElementById("searchInput");
+const customerList = document.getElementById("customerList");
+
+searchInput.addEventListener("input", function() {
+    const search = this.value.trim().toLowerCase();
+
+    const customers = customerList.querySelectorAll(".customer-card");
+
+    customers.forEach(function(card) {
+        const content = card.innerText.toLowerCase();
+        card.classList.toggle("hidden", !content.includes(search));
+    });
+});
+</script>
+
+</body>
+</html>

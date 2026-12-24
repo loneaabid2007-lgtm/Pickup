@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffcc16">
+<title>PICKUP - Vehicle Details</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f5f5;
+    color: #222;
+}
+
+header {
+    background: #ffcc16;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.back {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+header h1 {
+    font-size: 21px;
+}
+
+.container {
+    max-width: 550px;
+    margin: auto;
+    padding: 20px 16px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px #00000008;
+    margin-bottom: 18px;
+}
+
+.vehicle-icon {
+    width: 75px;
+    height: 75px;
+    background: #fff4cc;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 15px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.heading h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.5;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    outline: none;
+    background: white;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    border-color: #ffcc16;
+}
+
+button.save {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #ffcc16;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button.save:disabled {
+    opacity: 0.6;
+}
+
+.status {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+.success {
+    color: #16833d;
+}
+
+.error {
+    color: #d93025;
+}
+
+.info {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <button class="back" onclick="history.back()">←</button>
+    <h1>Vehicle Details</h1>
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="heading">
+            <div class="vehicle-icon">🛺</div>
+            <h2>Your Vehicle</h2>
+            <p>Add your vehicle information to your PICKUP captain profile.</p>
+        </div>
+
+        <form id="vehicleForm">
+
+            <div class="field">
+                <label for="vehicleType">Vehicle Type</label>
+                <select id="vehicleType" required>
+                    <option value="">Select vehicle type</option>
+                    <option value="Auto Rickshaw">Auto Rickshaw</option>
+                    <option value="E-Rickshaw">E-Rickshaw</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="vehicleModel">Vehicle Model</label>
+                <input
+                    type="text"
+                    id="vehicleModel"
+                    placeholder="Example: Bajaj RE"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="vehicleNumber">Registration Number</label>
+                <input
+                    type="text"
+                    id="vehicleNumber"
+                    placeholder="Example: JK03AB1234"
+                    maxlength="20"
+                    required
+                    style="text-transform:uppercase"
+                >
+            </div>
+
+            <div class="field">
+                <label for="vehicleColor">Vehicle Colour</label>
+                <input
+                    type="text"
+                    id="vehicleColor"
+                    placeholder="Example: Yellow"
+                    maxlength="50"
+                >
+            </div>
+
+            <button type="submit" class="save" id="saveBtn">
+                Save Vehicle Details
+            </button>
+
+            <div class="status" id="statusMessage"></div>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+        <h3>Important Information</h3>
+        <p class="info">
+            Please enter accurate vehicle information. These details are
+            saved to your PICKUP captain profile. Any required permits,
+            insurance or other legal documents may need separate verification.
+        </p>
+    </div>
+
+</div>
+
+<script type="module">
+
+import { supabase } from "./supabase.js";
+
+const $ = (id) => document.getElementById(id);
+
+let captainId = null;
+
+function showMessage(message, type) {
+    $("statusMessage").textContent = message;
+    $("statusMessage").className = "status " + type;
+}
+
+async function loadVehicleDetails() {
+
+    try {
+
+        const { data: sessionData, error: sessionError } =
+            await supabase.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        const user = sessionData.session?.user;
+
+        if (!user) {
+            window.location.replace("login.html");
+            return;
+        }
+
+        captainId = user.id;
+
+        const { data: profile, error: profileError } =
+            await supabase
+                .from("profiles")
+                .select("role")
+                .eq("id", captainId)
+                .single();
+
+        if (profileError) throw profileError;
+
+        if (profile.role !== "captain") {
+            window.location.replace("login.html");
+            return;
+        }
+
+        const { data, error } = await supabase
+            .from("captain_vehicles")
+            .select("*")
+            .eq("captain_id", captainId)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (data) {
+
+            $("vehicleType").value = data.vehicle_type || "";
+            $("vehicleModel").value = data.vehicle_model || "";
+            $("vehicleNumber").value = data.vehicle_number || "";
+            $("vehicleColor").value = data.vehicle_color || "";
+
+            $("saveBtn").textContent = "Update Vehicle Details";
+
+        }
+
+    } catch (error) {
+
+        console.error("Vehicle loading error:", error);
+
+        showMessage(
+            error.message || "Unable to load vehicle details.",
+            "error"
+        );
+
+    }
+}
+
+$("vehicleForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (!captainId) return;
+
+    const vehicleType = $("vehicleType").value;
+    const vehicleModel = $("vehicleModel").value.trim();
+    const vehicleNumber = $("vehicleNumber").value.trim().toUpperCase();
+    const vehicleColor = $("vehicleColor").value.trim();
+
+    if (!vehicleType || !vehicleModel || !vehicleNumber) {
+        showMessage("Please fill all required fields.", "error");
+        return;
+    }
+
+    const saveBtn = $("saveBtn");
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving...";
+
+    showMessage("", "");
+
+    try {
+
+        const { data: existing, error: checkError } = await supabase
+            .from("captain_vehicles")
+            .select("id")
+            .eq("captain_id", captainId)
+            .maybeSingle();
+
+        if (checkError) throw checkError;
+
+        const vehicleData = {
+            captain_id: captainId,
+            vehicle_type: vehicleType,
+            vehicle_model: vehicleModel,
+            vehicle_number: vehicleNumber,
+            vehicle_color: vehicleColor,
+            updated_at: new Date().toISOString()
+        };
+
+        let result;
+
+        if (existing) {
+
+            result = await supabase
+                .from("captain_vehicles")
+                .update(vehicleData)
+                .eq("captain_id", captainId);
+
+        } else {
+
+            result = await supabase
+                .from("captain_vehicles")
+                .insert(vehicleData);
+
+        }
+
+        if (result.error) throw result.error;
+
+        showMessage(
+            "Vehicle details saved successfully!",
+            "success"
+        );
+
+        saveBtn.textContent = "Update Vehicle Details";
+
+    } catch (error) {
+
+        console.error("Vehicle save error:", error);
+
+        showMessage(
+            error.message || "Unable to save vehicle details.",
+            "error"
+        );
+
+    } finally {
+
+        saveBtn.disabled = false;
+
+        if (saveBtn.textContent === "Saving...") {
+            saveBtn.textContent = "Save Vehicle Details";
+        }
+
+    }
+
+});
+
+loadVehicleDetails();
+
+</script>
+
+</body>
+</html>
