@@ -1,0 +1,517 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffcc16">
+<title>PICKUP - Create Account</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 25px 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(255,204,22,.17), transparent 32%),
+        radial-gradient(circle at 90% 90%, rgba(255,204,22,.13), transparent 30%),
+        #f7f7f5;
+    color: #171717;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    padding: 32px 26px 27px;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,.045);
+    border-radius: 25px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.075);
+    animation: appear .65s ease both;
+}
+
+.logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 22px;
+    display: grid;
+    place-items: center;
+    margin: auto;
+    background: linear-gradient(145deg, #ffdc55, #ffcc16);
+    box-shadow: 0 9px 25px rgba(255,204,22,.28);
+    font-size: 34px;
+    font-weight: 900;
+    color: #111;
+}
+
+.brand {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.heading {
+    text-align: center;
+    margin: 25px 0 22px;
+}
+
+.heading h1 {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.heading p {
+    margin-top: 8px;
+    color: #888;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.form-group {
+    margin-top: 17px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #333;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+input, select {
+    width: 100%;
+    height: 51px;
+    padding: 0 14px;
+    border: 1.5px solid #e9e9e9;
+    border-radius: 12px;
+    outline: none;
+    background: #fafafa;
+    color: #171717;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .25s ease;
+}
+
+input:focus, select:focus {
+    border-color: #ffcc16;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(255,204,22,.13);
+}
+
+input::placeholder {
+    color: #aaa;
+    font-weight: 500;
+}
+
+.password-input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto;
+    height: auto;
+    padding: 8px;
+    margin: 0;
+    background: transparent;
+    border: none;
+    color: #777;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.role-title {
+    margin: 22px 0 10px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #333;
+}
+
+.role-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.role-option {
+    position: relative;
+}
+
+.role-option input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.role-option label {
+    min-height: 76px;
+    margin: 0;
+    padding: 13px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    border: 1.5px solid #e9e9e9;
+    border-radius: 13px;
+    background: #fafafa;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.role-option label span:first-child {
+    font-size: 21px;
+}
+
+.role-option label span:last-child {
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.role-option input:checked + label {
+    border-color: #e6b400;
+    background: #fff9df;
+    box-shadow: 0 0 0 3px rgba(255,204,22,.12);
+}
+
+.role-option input:focus-visible + label {
+    outline: 3px solid rgba(255,204,22,.4);
+}
+
+.signup-btn {
+    width: 100%;
+    height: 54px;
+    margin-top: 23px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #ffdb50, #ffcc16);
+    color: #111;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255,204,22,.23);
+    transition: .2s ease;
+}
+
+.signup-btn:active {
+    transform: scale(.98);
+}
+
+.signup-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+#message {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.login {
+    margin-top: 22px;
+    padding-top: 19px;
+    border-top: 1px solid #f0f0f0;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.login a {
+    margin-left: 3px;
+    color: #a77c00;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.footer {
+    margin-top: 22px;
+    text-align: center;
+    color: #aaa;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 360px) {
+    .container {
+        padding: 27px 19px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">P</div>
+    <div class="brand">PICKUP</div>
+
+    <div class="heading">
+        <h1>Create Account</h1>
+        <p>Join PICKUP and start your journey today.</p>
+    </div>
+
+    <form id="signupForm">
+
+        <div class="form-group">
+            <label for="fullName">FULL NAME</label>
+            <input
+                id="fullName"
+                type="text"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="phone">PHONE NUMBER</label>
+            <input
+                id="phone"
+                type="tel"
+                placeholder="Enter your phone number"
+                autocomplete="tel"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="email">EMAIL ADDRESS</label>
+            <input
+                id="email"
+                type="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password">PASSWORD</label>
+            <div class="input-wrap">
+                <input
+                    id="password"
+                    class="password-input"
+                    type="password"
+                    placeholder="Minimum 8 characters"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+                <button
+                    type="button"
+                    class="toggle-password"
+                    id="togglePassword"
+                    aria-label="Show password"
+                >SHOW</button>
+            </div>
+        </div>
+
+        <div class="role-title">CHOOSE YOUR ACCOUNT TYPE</div>
+
+        <div class="role-options">
+
+            <div class="role-option">
+                <input
+                    type="radio"
+                    name="role"
+                    id="customer"
+                    value="customer"
+                    required
+                >
+                <label for="customer">
+                    <span>👤</span>
+                    <span>Customer</span>
+                </label>
+            </div>
+
+            <div class="role-option">
+                <input
+                    type="radio"
+                    name="role"
+                    id="captain"
+                    value="captain"
+                >
+                <label for="captain">
+                    <span>🚖</span>
+                    <span>Captain</span>
+                </label>
+            </div>
+
+        </div>
+
+        <button type="submit" class="signup-btn" id="signupButton">
+            Create Account →
+        </button>
+
+    </form>
+
+    <p id="message" aria-live="polite"></p>
+
+    <div class="login">
+        Already have an account?
+        <a href="login.html">Login</a>
+    </div>
+
+    <div class="footer">
+        YOUR RIDE. YOUR DESTINATION.
+    </div>
+
+</div>
+
+<script type="module">
+
+import { supabase } from "./supabase.js";
+
+const form = document.getElementById("signupForm");
+const message = document.getElementById("message");
+const button = document.getElementById("signupButton");
+const passwordInput = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+
+togglePassword.addEventListener("click", () => {
+    const isPassword = passwordInput.type === "password";
+
+    passwordInput.type = isPassword ? "text" : "password";
+    togglePassword.textContent = isPassword ? "HIDE" : "SHOW";
+    togglePassword.setAttribute(
+        "aria-label",
+        isPassword ? "Hide password" : "Show password"
+    );
+});
+
+form.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    button.disabled = true;
+    message.style.color = "#555";
+    message.textContent = "Creating your account...";
+
+    const fullName =
+        document.getElementById("fullName").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    const role =
+        document.querySelector('input[name="role"]:checked')?.value || "";
+
+    try {
+
+        if (!fullName || !phone || !email || !password || !role) {
+            throw new Error("Please fill in all fields.");
+        }
+
+        if (password.length < 8) {
+            throw new Error("Password must contain at least 8 characters.");
+        }
+
+        if (!["customer", "captain"].includes(role)) {
+            throw new Error("Please select a valid account type.");
+        }
+
+        const { data, error } = await supabase.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    full_name: fullName,
+                    phone: phone,
+                    role: role
+                }
+            }
+        });
+
+        if (error) throw error;
+
+        message.style.color = "green";
+
+        if (data.user && data.session) {
+            message.textContent =
+                "Account created successfully! Please login.";
+            form.reset();
+        } else {
+            message.textContent =
+                "Account created! Please verify your email, then login.";
+            form.reset();
+        }
+
+    } catch (error) {
+
+        message.style.color = "red";
+        message.textContent = error.message;
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

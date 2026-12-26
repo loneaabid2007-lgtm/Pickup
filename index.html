@@ -1,0 +1,150 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffcc16">
+<title>PICKUP | Your Ride, Your Destination</title>
+<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #ffffff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.splash-screen {
+    text-align: center;
+    animation: screenAppear 1s ease both;
+}
+
+.pickup-circle {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffdc55, #ffcc16, #f3b900);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    box-shadow:
+        0 15px 45px rgba(255,204,22,0.28),
+        0 0 0 12px rgba(255,204,22,0.07);
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+.pickup-circle h1 {
+    font-size: 31px;
+    font-weight: 900;
+    color: #111111;
+    letter-spacing: -1.5px;
+}
+
+.tagline {
+    margin-top: 30px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #777777;
+    font-weight: 800;
+}
+
+.loading-line {
+    width: 65px;
+    height: 3px;
+    margin: 28px auto 0;
+    background: #eeeeee;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.loading-line::after {
+    content: "";
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: #ffcc16;
+    border-radius: 10px;
+    animation: loading 1.5s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes loading {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(250%); }
+}
+
+@keyframes screenAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="splash-screen">
+    <div class="pickup-circle">
+        <h1>PICKUP</h1>
+    </div>
+
+    <p class="tagline">YOUR RIDE, YOUR DESTINATION</p>
+
+    <div class="loading-line"></div>
+</div>
+
+<script>
+setTimeout(function () {
+    window.location.href = "login.html";
+}, 3000);
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+        .then(() => console.log("PICKUP Service Worker Registered"))
+        .catch(error => console.error("Service Worker Error:", error));
+    });
+}
+</script>
+
+</body>
+</html>

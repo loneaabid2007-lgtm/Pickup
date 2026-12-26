@@ -1,0 +1,1270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffcc16">
+
+<title>PICKUP - Customer Profile</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+:root {
+    --yellow: #ffcc16;
+    --black: #151515;
+    --text: #202020;
+    --muted: #858585;
+    --background: #f5f6f8;
+    --white: #ffffff;
+    --border: #eeeeee;
+    --green: #15965b;
+    --red: #d93025;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    padding-bottom: 100px;
+}
+
+/* HEADER */
+
+.header {
+    background: white;
+    padding: 19px 19px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 49px;
+    height: 49px;
+    border-radius: 16px;
+    background: var(--yellow);
+    color: var(--black);
+    font-size: 29px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 12px #ffcc1633;
+}
+
+.brand h1 {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.brand p {
+    font-size: 10px;
+    color: #999;
+    margin-top: 3px;
+    font-weight: 600;
+}
+
+/* INTRO */
+
+.intro {
+    padding: 26px 20px 19px;
+}
+
+.intro small {
+    color: #999;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.intro h2 {
+    font-size: 27px;
+    font-weight: 900;
+    margin: 7px 0;
+    letter-spacing: -.8px;
+}
+
+.intro p {
+    color: #888;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* CONTAINER */
+
+.container {
+    padding: 0 16px;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* PROFILE CARD */
+
+.profile-card {
+    background: white;
+    padding: 18px;
+    border-radius: 19px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 18px #00000008;
+    border: 1px solid #eeeeee;
+}
+
+.photo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.photo-frame {
+    width: 75px;
+    height: 75px;
+    padding: 3px;
+    border-radius: 24px;
+    background: var(--yellow);
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 21px;
+    object-fit: cover;
+    background: #eee;
+}
+
+.photo-btn {
+    border: none;
+    background: #fff3d0;
+    color: #977000;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-info h3 {
+    font-size: 15px;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.profile-info p {
+    color: #888;
+    font-size: 10px;
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+}
+
+.profile-info p i {
+    width: 15px;
+    color: #ad8500;
+    margin-right: 4px;
+}
+
+.edit-btn {
+    border: none;
+    background: var(--black);
+    color: white;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.edit-btn i {
+    margin-right: 4px;
+}
+
+/* MESSAGE */
+
+#profileMessage {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    margin: -10px 0 17px;
+    line-height: 1.6;
+}
+
+/* SECTION */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 900;
+    margin: 23px 3px 12px;
+}
+
+.section-heading i {
+    width: 29px;
+    height: 29px;
+    background: #fff1c9;
+    color: #a47b00;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+}
+
+/* SETTINGS CARD */
+
+.settings-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 17px;
+    border: 1px solid #eeeeee;
+    box-shadow: 0 3px 13px #00000005;
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #292929;
+    padding: 14px 14px;
+    border-bottom: 1px solid #f0f0f0;
+    gap: 12px;
+    cursor: pointer;
+    width: 100%;
+    background: white;
+    font-family: inherit;
+    font-size: 12px;
+    text-align: left;
+    transition: background .2s;
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-item:active {
+    background: #fafafa;
+}
+
+.setting-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #fff4dc;
+    color: #a77b0b;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.setting-text {
+    flex: 1;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.setting-description {
+    display: block;
+    font-size: 9px;
+    font-weight: 500;
+    color: #999;
+    margin-top: 4px;
+}
+
+.arrow {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* LOGOUT */
+
+.logout-item {
+    color: var(--red);
+    border: none;
+}
+
+.logout-item .setting-icon {
+    background: #fff0ee;
+    color: var(--red);
+}
+
+.logout-item .arrow {
+    color: var(--red);
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 11px;
+    left: 14px;
+    right: 14px;
+    height: 67px;
+    background: var(--black);
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+    padding: 5px;
+    box-shadow: 0 8px 25px #00000030;
+}
+
+.nav-item {
+    flex: 1;
+    height: 100%;
+    text-decoration: none;
+    color: #aaa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border-radius: 15px;
+    font-size: 10px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.nav-item i {
+    font-size: 18px;
+}
+
+.nav-item.active {
+    background: var(--yellow);
+    color: var(--black);
+}
+
+.nav-item:active {
+    transform: scale(.95);
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+@media (min-width: 600px) {
+    .bottom-nav {
+        max-width: 572px;
+        left: 50%;
+        right: auto;
+        width: calc(100% - 28px);
+        transform: translateX(-50%);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="brand">
+
+        <div class="logo">P</div>
+
+        <div>
+            <h1>PICKUP</h1>
+            <p>YOUR RIDE. YOUR WAY.</p>
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- INTRO -->
+
+<section class="intro">
+
+    <small>A LITTLE ABOUT YOU</small>
+
+    <h2>Your Profile</h2>
+
+    <p>Your details. Your preferences. Your pickup.</p>
+
+</section>
+
+
+<main class="container">
+
+
+    <!-- PROFILE CARD -->
+
+    <div class="profile-card">
+
+        <div class="photo-area">
+
+            <div class="photo-frame">
+
+                <img
+                    id="profilePhoto"
+                    class="profile-photo"
+                    src="https://placehold.co/100x100?text=User"
+                    alt="Profile photo"
+                >
+
+            </div>
+
+            <button class="photo-btn" id="changePhotoBtn">
+                <i class="fa-solid fa-camera"></i>
+                Change Photo
+            </button>
+
+            <input
+                type="file"
+                id="photoInput"
+                accept="image/jpeg,image/png,image/webp"
+                hidden
+            >
+
+        </div>
+
+
+        <div class="profile-info">
+
+            <h3 id="profileName">Loading...</h3>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                <span id="profileEmail">Loading...</span>
+            </p>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                <span id="profilePhone">Loading...</span>
+            </p>
+
+        </div>
+
+
+        <button class="edit-btn" id="editProfileBtn">
+            <i class="fa-solid fa-pen"></i>
+            Edit
+        </button>
+
+    </div>
+
+
+    <p id="profileMessage"></p>
+
+
+    <!-- ACTIVITIES -->
+
+    <h3 class="section-heading">
+        <i class="fa-solid fa-chart-line"></i>
+        My Activities
+    </h3>
+
+
+    <div class="settings-card">
+
+        <a href="customer-rides.html" class="setting-item">
+
+            <span class="setting-icon">
+                <i class="fa-solid fa-car-side"></i>
+            </span>
+
+            <span class="setting-text">
+                My Bookings
+                <span class="setting-description">
+                    View your current ride bookings
+                </span>
+            </span>
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </a>
+
+
+        <a href="customer-rides.html" class="setting-item">
+
+            <span class="setting-icon">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+            </span>
+
+            <span class="setting-text">
+                Ride History
+                <span class="setting-description">
+                    Check your previous rides
+                </span>
+            </span>
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </a>
+
+
+        <a href="saved-locations.html" class="setting-item">
+
+            <span class="setting-icon">
+                <i class="fa-solid fa-location-dot"></i>
+            </span>
+
+            <span class="setting-text">
+                Saved Locations
+                <span class="setting-description">
+                    Manage your favourite places
+                </span>
+            </span>
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </a>
+
+
+        <a href="payment-history.html" class="setting-item">
+
+            <span class="setting-icon">
+                <i class="fa-solid fa-wallet"></i>
+            </span>
+
+            <span class="setting-text">
+                Payment History
+                <span class="setting-description">
+                    View your payment records
+                </span>
+            </span>
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </a>
+
+    </div>
+
+
+    <!-- SETTINGS -->
+
+    <h3 class="section-heading">
+        <i class="fa-solid fa-sliders"></i>
+        Your Settings
+    </h3>
+
+
+    <div class="settings-card">
+
+        <a href="notifications.html" class="setting-item">
+
+            <span class="setting-icon">
+                <i class="fa-solid fa-bell"></i>
+            </span>
+
+            <span class="setting-text">
+                Notifications
+                <span class="setting-description">
+                    Manage your notifications
+                </span>
+            </span>
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </a>
+
+
+        <a href="language.html" class="setting-item">
+
+            <span class="setting-icon">
+                <i class="fa-solid fa-language"></i>
+            </span>
+
+            <span class="setting-text">
+                Language Settings
+                <span class="setting-description">
+                    Choose your preferred language
+                </span>
+            </span>
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </a>
+
+
+        <a href="help.html" class="setting-item">
+
+            <span class="setting-icon">
+                <i class="fa-solid fa-headset"></i>
+            </span>
+
+            <span class="setting-text">
+                Help and Support
+                <span class="setting-description">
+                    Get assistance with PICKUP
+                </span>
+            </span>
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </a>
+
+
+        <a href="about.html" class="setting-item">
+
+            <span class="setting-icon">
+                <i class="fa-solid fa-circle-info"></i>
+            </span>
+
+            <span class="setting-text">
+                About PICKUP
+                <span class="setting-description">
+                    Learn more about our service
+                </span>
+            </span>
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </a>
+
+    </div>
+
+
+    <!-- LEGAL -->
+
+    <h3 class="section-heading">
+        <i class="fa-solid fa-scale-balanced"></i>
+        Legal Information
+    </h3>
+
+
+    <div class="settings-card">
+
+        <a href="privacy-policy.html" class="setting-item">
+
+            <span class="setting-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </span>
+
+            <span class="setting-text">
+                Privacy Policy
+                <span class="setting-description">
+                    How your information is handled
+                </span>
+            </span>
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </a>
+
+
+        <a href="terms.html" class="setting-item">
+
+            <span class="setting-icon">
+                <i class="fa-solid fa-file-contract"></i>
+            </span>
+
+            <span class="setting-text">
+                Terms and Conditions
+                <span class="setting-description">
+                    Rules for using PICKUP
+                </span>
+            </span>
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </a>
+
+    </div>
+
+
+    <!-- ACCOUNT -->
+
+    <h3 class="section-heading">
+        <i class="fa-solid fa-user-gear"></i>
+        Account Settings
+    </h3>
+
+
+    <div class="settings-card">
+
+        <a href="change-password.html" class="setting-item">
+
+            <span class="setting-icon">
+                <i class="fa-solid fa-lock"></i>
+            </span>
+
+            <span class="setting-text">
+                Change Password
+                <span class="setting-description">
+                    Update your account password
+                </span>
+            </span>
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </a>
+
+
+        <button class="setting-item logout-item" id="logoutBtn">
+
+            <span class="setting-icon">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </span>
+
+            <span class="setting-text">
+                Logout
+                <span class="setting-description">
+                    Sign out from your account
+                </span>
+            </span>
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </button>
+
+    </div>
+
+</main>
+
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <a href="customer-dashboard.html" class="nav-item">
+
+        <i class="fa-solid fa-house"></i>
+
+        <span>Home</span>
+
+    </a>
+
+
+    <a href="customer-rides.html" class="nav-item">
+
+        <i class="fa-solid fa-car-side"></i>
+
+        <span>Rides</span>
+
+    </a>
+
+
+    <a href="customer-profile.html" class="nav-item active">
+
+        <i class="fa-solid fa-user"></i>
+
+        <span>Profile</span>
+
+    </a>
+
+</nav>
+
+
+<script type="module">
+
+import { supabase } from "./supabase.js";
+
+
+/* ELEMENTS */
+
+const profileName = document.getElementById("profileName");
+
+const profileEmail = document.getElementById("profileEmail");
+
+const profilePhone = document.getElementById("profilePhone");
+
+const profilePhoto = document.getElementById("profilePhoto");
+
+const photoInput = document.getElementById("photoInput");
+
+const changePhotoBtn = document.getElementById("changePhotoBtn");
+
+const editProfileBtn = document.getElementById("editProfileBtn");
+
+const profileMessage = document.getElementById("profileMessage");
+
+const logoutBtn = document.getElementById("logoutBtn");
+
+
+let currentUser = null;
+
+let currentProfile = null;
+
+
+/* MESSAGE */
+
+function showMessage(text, color = "#555") {
+
+    profileMessage.style.color = color;
+
+    profileMessage.textContent = text;
+
+}
+
+
+/* LOAD CUSTOMER PROFILE */
+
+async function loadProfile() {
+
+    try {
+
+        showMessage("Loading your profile...");
+
+        const {
+            data: authData,
+            error: authError
+        } = await supabase.auth.getUser();
+
+        if (authError || !authData.user) {
+
+            window.location.replace("login.html");
+
+            return;
+
+        }
+
+        currentUser = authData.user;
+
+
+        const {
+            data: profile,
+            error
+        } = await supabase
+            .from("profiles")
+            .select("full_name, phone, email, role, profile_photo")
+            .eq("id", currentUser.id)
+            .single();
+
+
+        if (error) throw error;
+
+        if (!profile || profile.role !== "customer") {
+
+            throw new Error(
+                "Customer profile access required."
+            );
+
+        }
+
+        currentProfile = profile;
+
+
+        profileName.textContent =
+            profile.full_name || "Customer";
+
+        profileEmail.textContent =
+            profile.email ||
+            currentUser.email ||
+            "Email not available";
+
+        profilePhone.textContent =
+            profile.phone ||
+            "Phone not available";
+
+
+        if (profile.profile_photo) {
+
+            const {
+                data: photoData,
+                error: photoError
+            } = await supabase.storage
+                .from("Profile-photos")
+                .createSignedUrl(
+                    profile.profile_photo,
+                    3600
+                );
+
+            if (photoError) throw photoError;
+
+            profilePhoto.src = photoData.signedUrl;
+
+        } else {
+
+            profilePhoto.src =
+                "https://placehold.co/100x100?text=User";
+
+        }
+
+
+        showMessage("");
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(error.message, "#d93025");
+
+    }
+
+}
+
+
+/* OPEN PHOTO PICKER */
+
+changePhotoBtn.addEventListener("click", () => {
+
+    photoInput.click();
+
+});
+
+
+/* UPLOAD PROFILE PHOTO */
+
+photoInput.addEventListener("change", async () => {
+
+    const file = photoInput.files[0];
+
+    if (!file || !currentUser) return;
+
+
+    if (![
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ].includes(file.type)) {
+
+        showMessage(
+            "Please select a JPG, PNG or WEBP image.",
+            "#d93025"
+        );
+
+        photoInput.value = "";
+
+        return;
+
+    }
+
+
+    if (file.size > 5 * 1024 * 1024) {
+
+        showMessage(
+            "Photo must be smaller than 5 MB.",
+            "#d93025"
+        );
+
+        photoInput.value = "";
+
+        return;
+
+    }
+
+
+    changePhotoBtn.disabled = true;
+
+    showMessage("Uploading your photo...");
+
+
+    let uploadedPath = null;
+
+
+    try {
+
+        const extension =
+            file.type === "image/png"
+                ? "png"
+                : file.type === "image/webp"
+                    ? "webp"
+                    : "jpg";
+
+
+        const filePath =
+            currentUser.id +
+            "/profile-" +
+            Date.now() +
+            "." +
+            extension;
+
+
+        const {
+            error: uploadError
+        } = await supabase.storage
+            .from("Profile-photos")
+            .upload(filePath, file, {
+
+                contentType: file.type,
+
+                upsert: false
+
+            });
+
+
+        if (uploadError) throw uploadError;
+
+        uploadedPath = filePath;
+
+
+        const {
+            error: updateError
+        } = await supabase
+            .from("profiles")
+            .update({
+
+                profile_photo: filePath
+
+            })
+            .eq("id", currentUser.id);
+
+
+        if (updateError) throw updateError;
+
+
+        currentProfile.profile_photo = filePath;
+
+
+        const {
+            data: photoData,
+            error: signedError
+        } = await supabase.storage
+            .from("Profile-photos")
+            .createSignedUrl(filePath, 3600);
+
+
+        if (signedError) throw signedError;
+
+
+        profilePhoto.src = photoData.signedUrl;
+
+
+        showMessage(
+            "Profile photo updated successfully!",
+            "#15965b"
+        );
+
+
+    } catch (error) {
+
+        if (uploadedPath) {
+
+            const {
+                error: cleanupError
+            } = await supabase.storage
+                .from("Profile-photos")
+                .remove([uploadedPath]);
+
+            if (cleanupError) {
+                console.error("Photo cleanup failed:", cleanupError);
+            }
+
+        }
+
+        console.error(error);
+
+        showMessage(error.message, "#d93025");
+
+
+    } finally {
+
+        changePhotoBtn.disabled = false;
+
+        photoInput.value = "";
+
+    }
+
+});
+
+
+/* EDIT PROFILE DETAILS */
+
+editProfileBtn.addEventListener("click", async () => {
+
+    if (!currentProfile || !currentUser) return;
+
+
+    const newName = prompt(
+        "Enter your full name:",
+        currentProfile.full_name || ""
+    );
+
+
+    if (newName === null) return;
+
+
+    if (!newName.trim()) {
+
+        showMessage(
+            "Name cannot be empty.",
+            "#d93025"
+        );
+
+        return;
+
+    }
+
+
+    const newPhone = prompt(
+        "Enter your phone number:",
+        currentProfile.phone || ""
+    );
+
+
+    if (newPhone === null) return;
+
+
+    if (!newPhone.trim()) {
+
+        showMessage(
+            "Phone number cannot be empty.",
+            "#d93025"
+        );
+
+        return;
+
+    }
+
+
+    editProfileBtn.disabled = true;
+
+    showMessage("Updating your profile...");
+
+
+    try {
+
+        const {
+            error
+        } = await supabase
+            .from("profiles")
+            .update({
+
+                full_name: newName.trim(),
+
+                phone: newPhone.trim()
+
+            })
+            .eq("id", currentUser.id);
+
+
+        if (error) throw error;
+
+
+        currentProfile.full_name = newName.trim();
+
+        currentProfile.phone = newPhone.trim();
+
+
+        profileName.textContent =
+            currentProfile.full_name;
+
+        profilePhone.textContent =
+            currentProfile.phone;
+
+
+        localStorage.setItem(
+            "pickup_name",
+            currentProfile.full_name
+        );
+
+        localStorage.setItem(
+            "pickup_phone",
+            currentProfile.phone
+        );
+
+
+        showMessage(
+            "Profile updated successfully!",
+            "#15965b"
+        );
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            error.message,
+            "#d93025"
+        );
+
+
+    } finally {
+
+        editProfileBtn.disabled = false;
+
+    }
+
+});
+
+
+/* CUSTOMER LOGOUT */
+
+logoutBtn.addEventListener("click", async () => {
+
+    const confirmLogout = confirm(
+
+        "Are you sure you want to logout? " +
+        "Your account and bookings will NOT be deleted."
+
+    );
+
+
+    if (!confirmLogout) return;
+
+
+    logoutBtn.disabled = true;
+
+    showMessage("Logging out...");
+
+
+    try {
+
+        const {
+            error
+        } = await supabase.auth.signOut();
+
+        if (error) throw error;
+
+
+        localStorage.removeItem("pickup_name");
+
+        localStorage.removeItem("pickup_email");
+
+        localStorage.removeItem("pickup_phone");
+
+        localStorage.removeItem("pickup_photo");
+
+
+        window.location.replace("login.html");
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            "Logout failed: " + error.message,
+            "#d93025"
+        );
+
+        logoutBtn.disabled = false;
+
+    }
+
+});
+
+
+/* START */
+
+loadProfile();
+
+</script>
+
+</body>
+</html>

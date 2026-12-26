@@ -1,0 +1,1207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffcc16">
+
+<title>PICKUP - My Rides</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+:root {
+    --yellow: #ffcc16;
+    --black: #151515;
+    --text: #202020;
+    --muted: #858585;
+    --background: #f5f6f8;
+    --white: #ffffff;
+    --border: #eeeeee;
+    --green: #15965b;
+    --red: #d94b4b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    padding-bottom: 100px;
+}
+
+/* HEADER */
+
+.header {
+    background: var(--yellow);
+    padding: 23px 19px 26px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    width: 43px;
+    height: 43px;
+    background: var(--black);
+    color: var(--yellow);
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.brand h1 {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.header-icon {
+    width: 42px;
+    height: 42px;
+    background: #ffffff75;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    color: var(--black);
+    text-decoration: none;
+    font-size: 17px;
+}
+
+.header-subtitle {
+    margin-top: 21px;
+}
+
+.header-subtitle h2 {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -.8px;
+}
+
+.header-subtitle p {
+    margin-top: 5px;
+    color: #514719;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* MAIN */
+
+.container {
+    padding: 18px;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* SEARCH */
+
+.search-wrapper {
+    background: white;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 15px;
+    border: 1px solid #eeeeee;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #00000007;
+}
+
+.search-wrapper i {
+    color: #999;
+    font-size: 15px;
+}
+
+.search-box {
+    width: 100%;
+    padding: 16px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.search-box::placeholder {
+    color: #aaa;
+    font-weight: 500;
+}
+
+/* SECTION */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 2px 13px;
+}
+
+.section-heading h2 {
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.section-count {
+    background: #fff2c2;
+    color: #866300;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* RIDE CARD */
+
+.ride-card {
+    background: white;
+    border: 1px solid #eeeeee;
+    border-radius: 17px;
+    padding: 17px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 13px #00000006;
+    animation: fadeUp .3s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ride-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.ride-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ride-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: #fff5d7;
+    color: #987000;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.ride-heading h3 {
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.ride-heading p {
+    font-size: 10px;
+    color: #999;
+    margin-top: 4px;
+}
+
+/* STATUS */
+
+.status {
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 900;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.status.pending {
+    background: #fff3ce;
+    color: #987000;
+}
+
+.status.accepted {
+    background: #e5f0ff;
+    color: #2864ad;
+}
+
+.status.started {
+    background: #e1f7eb;
+    color: #15834c;
+}
+
+.status.completed {
+    background: #e1f7eb;
+    color: #15834c;
+}
+
+.status.cancelled {
+    background: #ffebeb;
+    color: #c33c3c;
+}
+
+/* LOCATIONS */
+
+.location-box {
+    background: #fafafa;
+    padding: 13px;
+    border-radius: 12px;
+}
+
+.location-line {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.location-line + .location-line {
+    margin-top: 14px;
+}
+
+.location-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+    background: #20a464;
+}
+
+.location-dot.destination {
+    background: var(--yellow);
+}
+
+.location-text {
+    min-width: 0;
+}
+
+.location-text small {
+    display: block;
+    color: #999;
+    font-size: 9px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.location-text strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* DETAILS */
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.detail-item {
+    background: #fafafa;
+    padding: 11px 9px;
+    border-radius: 11px;
+    min-width: 0;
+}
+
+.detail-item small {
+    display: block;
+    color: #999;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.detail-item strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+/* CAPTAIN */
+
+.captain {
+    background: #fff9e8;
+    border: 1px solid #f6e8b9;
+    padding: 13px;
+    margin-top: 14px;
+    border-radius: 12px;
+}
+
+.captain-title {
+    font-size: 10px;
+    font-weight: 900;
+    margin-bottom: 7px;
+    color: #8b6b0a;
+}
+
+.captain-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.captain-name {
+    font-size: 11px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.captain-phone {
+    font-size: 10px;
+    color: #777;
+    margin-top: 4px;
+}
+
+.call-btn {
+    text-decoration: none;
+    background: var(--yellow);
+    color: var(--black);
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.call-btn i {
+    margin-right: 5px;
+}
+
+/* EMPTY */
+
+.empty {
+    text-align: center;
+    padding: 32px 15px;
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 16px;
+}
+
+.empty-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 21px;
+    background: #fff5d7;
+    color: #987000;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 15px;
+    font-size: 26px;
+}
+
+.empty h3 {
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.empty p {
+    color: #999;
+    font-size: 11px;
+    margin-top: 7px;
+    line-height: 1.7;
+}
+
+.book-link {
+    display: inline-block;
+    margin-top: 17px;
+    padding: 12px 17px;
+    background: var(--yellow);
+    color: var(--black);
+    text-decoration: none;
+    border-radius: 11px;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+/* LOADING */
+
+.loading {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    text-align: center;
+    color: #999;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.loading i {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+/* ERROR */
+
+.error-message {
+    background: #fff0f0;
+    color: #b43c3c;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 11px;
+    line-height: 1.7;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 11px;
+    left: 14px;
+    right: 14px;
+    height: 67px;
+    background: var(--black);
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+    padding: 5px;
+    box-shadow: 0 8px 25px #00000030;
+}
+
+.bottom-nav a {
+    flex: 1;
+    height: 100%;
+    text-decoration: none;
+    color: #aaa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border-radius: 15px;
+    font-size: 10px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.bottom-nav a i {
+    font-size: 18px;
+}
+
+.bottom-nav a.active {
+    background: var(--yellow);
+    color: var(--black);
+}
+
+.bottom-nav a:active {
+    transform: scale(.95);
+}
+
+@media (min-width: 600px) {
+    .bottom-nav {
+        max-width: 572px;
+        left: 50%;
+        right: auto;
+        width: calc(100% - 28px);
+        transform: translateX(-50%);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="header-top">
+
+        <div class="brand">
+            <div class="logo">P</div>
+            <h1>PICKUP</h1>
+        </div>
+
+        <a href="notifications.html" class="header-icon">
+            <i class="fa-solid fa-bell"></i>
+        </a>
+
+    </div>
+
+    <div class="header-subtitle">
+        <h2>My Rides</h2>
+        <p>Track your bookings and ride history.</p>
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <div class="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="search"
+            id="search"
+            class="search-box"
+            placeholder="Search destination or ride status..."
+        >
+    </div>
+
+
+    <div id="errorContainer"></div>
+
+
+    <!-- ACTIVE BOOKINGS -->
+
+    <div class="section-heading">
+
+        <h2>My Bookings</h2>
+
+        <span class="section-count" id="activeCount">
+            0 Active
+        </span>
+
+    </div>
+
+    <div id="rideList">
+
+        <div class="loading">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Loading your bookings...
+        </div>
+
+    </div>
+
+
+    <!-- HISTORY -->
+
+    <div class="section-heading">
+
+        <h2>Ride History</h2>
+
+        <span class="section-count" id="historyCount">
+            0 Rides
+        </span>
+
+    </div>
+
+    <div id="historyList">
+
+        <div class="loading">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Loading ride history...
+        </div>
+
+    </div>
+
+</main>
+
+
+<nav class="bottom-nav">
+
+    <a href="customer-dashboard.html">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="customer-rides.html" class="active">
+        <i class="fa-solid fa-car-side"></i>
+        <span>Rides</span>
+    </a>
+
+    <a href="customer-profile.html">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+    </a>
+
+</nav>
+
+
+<script type="module">
+
+import { supabase } from "./supabase.js";
+
+
+/* ELEMENTS */
+
+const rideList = document.getElementById("rideList");
+
+const historyList = document.getElementById("historyList");
+
+const searchInput = document.getElementById("search");
+
+const errorContainer = document.getElementById("errorContainer");
+
+let allRides = [];
+
+let loading = false;
+
+
+/* HELPERS */
+
+function money(value) {
+
+    const number = Number(value);
+
+    return Number.isFinite(number)
+        ? "₹" + number.toFixed(2)
+        : "--";
+
+}
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+
+        "&": "&amp;",
+
+        "<": "&lt;",
+
+        ">": "&gt;",
+
+        '"': "&quot;",
+
+        "'": "&#39;"
+
+    })[char]);
+
+}
+
+function formatDate(value) {
+
+    if (!value) return "--";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "--";
+
+    return date.toLocaleString("en-IN", {
+
+        day: "2-digit",
+
+        month: "short",
+
+        year: "numeric",
+
+        hour: "2-digit",
+
+        minute: "2-digit"
+
+    });
+
+}
+
+function statusLabel(status) {
+
+    return String(status || "unknown")
+        .replaceAll("_", " ");
+
+}
+
+function statusClass(status) {
+
+    const allowed = [
+        "pending",
+        "accepted",
+        "started",
+        "completed",
+        "cancelled"
+    ];
+
+    return allowed.includes(status)
+        ? status
+        : "pending";
+
+}
+
+
+/* EMPTY STATE */
+
+function emptyState(title, message, icon, showButton = false) {
+
+    return `
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                <i class="fa-solid ${icon}"></i>
+            </div>
+
+            <h3>${title}</h3>
+
+            <p>${message}</p>
+
+            ${showButton ? `
+
+                <a href="customer-dashboard.html" class="book-link">
+                    <i class="fa-solid fa-car-side"></i>
+                    Book a Ride
+                </a>
+
+            ` : ""}
+
+        </div>
+
+    `;
+
+}
+
+
+/* RIDE CARD */
+
+function createRideCard(ride) {
+
+    const status = String(ride.status || "unknown");
+
+    const captainPhone = ride.captain_phone || "";
+
+    const captainName = ride.captain_name || "Not assigned yet";
+
+    const showCaptain =
+        Boolean(ride.captain_name || ride.captain_phone);
+
+    return `
+
+        <article class="ride-card">
+
+            <div class="ride-top">
+
+                <div class="ride-heading">
+
+                    <div class="ride-icon">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+
+                    <div>
+                        <h3>Ride Booking</h3>
+
+                        <p>${escapeHTML(formatDate(ride.created_at))}</p>
+                    </div>
+
+                </div>
+
+                <span class="status ${statusClass(status)}">
+                    ${escapeHTML(statusLabel(status))}
+                </span>
+
+            </div>
+
+
+            <div class="location-box">
+
+                <div class="location-line">
+
+                    <span class="location-dot"></span>
+
+                    <div class="location-text">
+
+                        <small>PICKUP LOCATION</small>
+
+                        <strong>
+                            ${escapeHTML(ride.pickup_address || "--")}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="location-line">
+
+                    <span class="location-dot destination"></span>
+
+                    <div class="location-text">
+
+                        <small>DESTINATION</small>
+
+                        <strong>
+                            ${escapeHTML(ride.destination_address || "--")}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="details">
+
+                <div class="detail-item">
+
+                    <small>Distance</small>
+
+                    <strong>
+                        ${escapeHTML(ride.distance_km ?? "--")} km
+                    </strong>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <small>Passengers</small>
+
+                    <strong>
+                        ${escapeHTML(ride.passenger_count ?? "--")}
+                    </strong>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <small>Total Fare</small>
+
+                    <strong>
+                        ${escapeHTML(money(ride.total_fare))}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            ${showCaptain ? `
+
+                <div class="captain">
+
+                    <div class="captain-title">
+                        <i class="fa-solid fa-user-tie"></i>
+                        CAPTAIN DETAILS
+                    </div>
+
+                    <div class="captain-info">
+
+                        <div>
+
+                            <div class="captain-name">
+                                ${escapeHTML(captainName)}
+                            </div>
+
+                            <div class="captain-phone">
+                                ${escapeHTML(captainPhone || "Phone not available")}
+                            </div>
+
+                        </div>
+
+                        ${captainPhone ? `
+
+                            <a class="call-btn"
+                                href="tel:${escapeHTML(captainPhone)}">
+
+                                <i class="fa-solid fa-phone"></i>
+                                Call
+
+                            </a>
+
+                        ` : ""}
+
+                    </div>
+
+                </div>
+
+            ` : ""}
+
+        </article>
+
+    `;
+
+}
+
+
+/* SEARCH AND RENDER */
+
+function renderRides() {
+
+    const search = searchInput.value
+        .trim()
+        .toLowerCase();
+
+    const filtered = allRides.filter(ride => {
+
+        const searchable = [
+
+            ride.pickup_address,
+
+            ride.destination_address,
+
+            ride.status,
+
+            ride.captain_name,
+
+            ride.captain_phone
+
+        ].join(" ").toLowerCase();
+
+        return searchable.includes(search);
+
+    });
+
+
+    const activeRides = filtered.filter(ride => {
+
+        return [
+            "pending",
+            "accepted",
+            "started"
+        ].includes(ride.status);
+
+    });
+
+
+    const historyRides = filtered.filter(ride => {
+
+        return [
+            "completed",
+            "cancelled"
+        ].includes(ride.status);
+
+    });
+
+
+    document.getElementById("activeCount").textContent =
+        activeRides.length + " Active";
+
+    document.getElementById("historyCount").textContent =
+        historyRides.length + " Rides";
+
+
+    rideList.innerHTML = activeRides.length
+
+        ? activeRides.map(createRideCard).join("")
+
+        : emptyState(
+            "No Active Bookings",
+            "Your current bookings will appear here.",
+            "fa-car-side",
+            allRides.length === 0
+        );
+
+
+    historyList.innerHTML = historyRides.length
+
+        ? historyRides.map(createRideCard).join("")
+
+        : emptyState(
+            "No Ride History",
+            "Your completed and cancelled rides will appear here.",
+            "fa-clock-rotate-left"
+        );
+
+}
+
+searchInput.addEventListener("input", renderRides);
+
+
+/* LOAD RIDES */
+
+async function loadRides() {
+
+    if (loading) return;
+
+    loading = true;
+
+    errorContainer.innerHTML = "";
+
+    try {
+
+        const {
+            data: { user },
+            error: authError
+        } = await supabase.auth.getUser();
+
+        if (authError) throw authError;
+
+        if (!user) {
+
+            rideList.innerHTML = emptyState(
+                "Login Required",
+                "Please login to see your bookings.",
+                "fa-user-lock"
+            );
+
+            historyList.innerHTML = "";
+
+            document.getElementById("activeCount").textContent =
+                "0 Active";
+
+            document.getElementById("historyCount").textContent =
+                "0 Rides";
+
+            return;
+
+        }
+
+
+        /* FETCH CUSTOMER RIDES */
+
+        const { data, error } = await supabase
+            .from("rides")
+            .select(`
+                id,
+                pickup_address,
+                destination_address,
+                passenger_count,
+                distance_km,
+                total_fare,
+                status,
+                created_at,
+                captain_id
+            `)
+            .eq("customer_id", user.id)
+            .order("created_at", { ascending: false });
+
+
+        if (error) throw error;
+
+
+        allRides = data || [];
+
+
+        /*
+         * Captain details are not selected from profiles here.
+         * The existing get_customer_ride_details RPC supplies
+         * captain details for individual rides.
+         */
+
+        const detailResults = await Promise.all(
+
+            allRides.map(async ride => {
+
+                if (!ride.captain_id) return ride;
+
+                try {
+
+                    const {
+                        data: details,
+                        error: detailError
+                    } = await supabase.rpc(
+                        "get_customer_ride_details",
+                        {
+                            requested_ride_id: ride.id
+                        }
+                    );
+
+                    if (detailError) {
+
+                        console.warn(
+                            "Captain detail error:",
+                            detailError
+                        );
+
+                        return ride;
+
+                    }
+
+                    const detail = Array.isArray(details)
+                        ? details[0]
+                        : details;
+
+                    if (!detail) return ride;
+
+                    return {
+
+                        ...ride,
+
+                        captain_name: detail.captain_name,
+
+                        captain_phone: detail.captain_phone
+
+                    };
+
+                } catch (detailError) {
+
+                    console.warn(detailError);
+
+                    return ride;
+
+                }
+
+            })
+
+        );
+
+
+        allRides = detailResults;
+
+        renderRides();
+
+
+    } catch (error) {
+
+        console.error("Ride loading error:", error);
+
+        errorContainer.innerHTML = `
+
+            <div class="error-message">
+
+                <i class="fa-solid fa-circle-exclamation"></i>
+
+                Could not load your rides:
+                ${escapeHTML(error.message)}
+
+            </div>
+
+        `;
+
+        rideList.innerHTML = emptyState(
+            "Unable to Load Bookings",
+            "Please check your internet connection and try again.",
+            "fa-triangle-exclamation"
+        );
+
+        historyList.innerHTML = "";
+
+    } finally {
+
+        loading = false;
+
+    }
+
+}
+
+
+/* INITIAL LOAD */
+
+loadRides();
+
+
+/* AUTO REFRESH */
+
+setInterval(() => {
+
+    loadRides();
+
+}, 15000);
+
+</script>
+
+</body>
+</html>

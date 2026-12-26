@@ -1,0 +1,872 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffcc16">
+
+<title>PICKUP - Captain Profile</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+:root {
+    --yellow: #ffcc16;
+    --black: #151515;
+    --text: #202020;
+    --muted: #858585;
+    --background: #f5f6f8;
+    --white: #ffffff;
+    --border: #eeeeee;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    padding-bottom: 105px;
+}
+
+/* HEADER */
+
+.header {
+    background: var(--yellow);
+    padding: 27px 20px 32px;
+    border-radius: 0 0 25px 25px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 43px;
+    height: 43px;
+    background: var(--black);
+    color: var(--yellow);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.brand-name {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.header-icon {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 13px;
+    background: #ffffff55;
+    font-size: 17px;
+    color: var(--black);
+}
+
+.header-content {
+    margin-top: 25px;
+}
+
+.header-content h1 {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.header-content p {
+    font-size: 13px;
+    margin-top: 6px;
+    color: #514300;
+    font-weight: 600;
+}
+
+/* PROFILE CARD */
+
+.profile-card {
+    background: var(--white);
+    margin: -10px 16px 24px;
+    padding: 19px;
+    border-radius: 21px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    box-shadow: 0 8px 25px #0000000a;
+}
+
+.photo {
+    width: 70px;
+    height: 70px;
+    border-radius: 22px;
+    background: var(--yellow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 900;
+    flex-shrink: 0;
+    overflow: hidden;
+    color: var(--black);
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-info h2 {
+    font-size: 16px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.profile-info p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+}
+
+.profile-info p i {
+    width: 15px;
+    color: #999;
+}
+
+.edit-btn {
+    background: var(--black);
+    color: var(--yellow);
+    border: none;
+    padding: 10px 13px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.edit-btn i {
+    margin-right: 4px;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    transition: .2s ease;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+/* SECTION */
+
+.section {
+    margin: 25px 16px 0;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.section-heading h3 {
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.section-heading span {
+    color: #999;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+}
+
+/* MENU */
+
+.menu {
+    background: var(--white);
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px #00000005;
+}
+
+.menu-item {
+    width: 100%;
+    min-height: 59px;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: none;
+    border-bottom: 1px solid #f1f1f1;
+    background: white;
+    color: var(--text);
+    text-decoration: none;
+    text-align: left;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.menu-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff8dc;
+    color: #a77e00;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.menu-text {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.menu-arrow {
+    color: #b5b5b5;
+    font-size: 12px;
+}
+
+.menu-item:active {
+    background: #fafafa;
+}
+
+/* STATUS */
+
+.status {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 6px 9px;
+    border-radius: 20px;
+    background: #f1f1f1;
+    white-space: nowrap;
+}
+
+.status.pending {
+    color: #a66b00;
+    background: #fff3d2;
+}
+
+.status.approved {
+    color: #16833d;
+    background: #e4f8eb;
+}
+
+.status.rejected {
+    color: #d93025;
+    background: #ffebea;
+}
+
+/* LOGOUT */
+
+.logout-btn {
+    color: #d93025;
+}
+
+.logout-btn .menu-icon {
+    background: #ffeded;
+    color: #d93025;
+}
+
+.logout-btn .menu-arrow {
+    color: #d93025;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 12px;
+    left: 14px;
+    right: 14px;
+    height: 69px;
+    background: var(--black);
+    border-radius: 21px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 8px 25px #00000025;
+    z-index: 1000;
+    padding: 5px;
+}
+
+.bottom-nav a {
+    text-decoration: none;
+    color: #a7a7a7;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 33.33%;
+    height: 100%;
+    border-radius: 15px;
+    transition: .2s ease;
+}
+
+.bottom-nav a i {
+    font-size: 19px;
+}
+
+.bottom-nav a.active {
+    background: var(--yellow);
+    color: var(--black);
+}
+
+.bottom-nav a:active {
+    transform: scale(.94);
+}
+
+@media (min-width: 600px) {
+    body {
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .bottom-nav {
+        max-width: 572px;
+        left: 50%;
+        right: auto;
+        width: calc(100% - 28px);
+        transform: translateX(-50%);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="header-top">
+
+        <div class="brand">
+            <div class="brand-logo">P</div>
+            <div class="brand-name">PICKUP</div>
+        </div>
+
+        <button class="header-icon" type="button" aria-label="Profile">
+            <i class="fa-solid fa-user"></i>
+        </button>
+
+    </div>
+
+    <div class="header-content">
+        <h1>Captain Profile</h1>
+        <p>Manage your account and preferences.</p>
+    </div>
+
+</header>
+
+
+<!-- PROFILE CARD -->
+
+<div class="profile-card">
+
+    <div class="photo" id="profilePhoto">
+        P
+    </div>
+
+    <div class="profile-info">
+
+        <h2 id="captainName">Loading...</h2>
+
+        <p>
+            <i class="fa-solid fa-envelope"></i>
+            <span id="captainEmail">Loading...</span>
+        </p>
+
+        <p>
+            <i class="fa-solid fa-phone"></i>
+            <span id="captainPhone">Loading...</span>
+        </p>
+
+    </div>
+
+    <button class="edit-btn" id="editBtn">
+        <i class="fa-solid fa-pen"></i> Edit
+    </button>
+
+</div>
+
+
+<!-- CAPTAIN INFORMATION -->
+
+<section class="section">
+
+    <div class="section-heading">
+        <h3>Captain Information</h3>
+        <span>Account</span>
+    </div>
+
+    <div class="menu">
+
+        <a href="captain-details.html" class="menu-item">
+            <div class="menu-left">
+                <div class="menu-icon">
+                    <i class="fa-solid fa-id-card"></i>
+                </div>
+                <span class="menu-text">Personal Details</span>
+            </div>
+            <i class="fa-solid fa-chevron-right menu-arrow"></i>
+        </a>
+
+        <a href="vehicle-details.html" class="menu-item">
+            <div class="menu-left">
+                <div class="menu-icon">
+                    <i class="fa-solid fa-car"></i>
+                </div>
+                <span class="menu-text">Vehicle Details</span>
+            </div>
+            <i class="fa-solid fa-chevron-right menu-arrow"></i>
+        </a>
+
+        <a href="verification-status.html" class="menu-item">
+            <div class="menu-left">
+                <div class="menu-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <span class="menu-text">Verification Status</span>
+            </div>
+            <span class="status pending" id="verificationStatus">Loading...</span>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- MY WORK -->
+
+<section class="section">
+
+    <div class="section-heading">
+        <h3>My Work</h3>
+        <span>Activity</span>
+    </div>
+
+    <div class="menu">
+
+        <a href="captain-rides.html" class="menu-item">
+            <div class="menu-left">
+                <div class="menu-icon">
+                    <i class="fa-solid fa-route"></i>
+                </div>
+                <span class="menu-text">My Trips</span>
+            </div>
+            <i class="fa-solid fa-chevron-right menu-arrow"></i>
+        </a>
+
+        <a href="earnings.html" class="menu-item">
+            <div class="menu-left">
+                <div class="menu-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <span class="menu-text">My Earnings</span>
+            </div>
+            <i class="fa-solid fa-chevron-right menu-arrow"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- PREFERENCES -->
+
+<section class="section">
+
+    <div class="section-heading">
+        <h3>Preferences & Support</h3>
+        <span>Settings</span>
+    </div>
+
+    <div class="menu">
+
+        <a href="notifications.html" class="menu-item">
+            <div class="menu-left">
+                <div class="menu-icon">
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+                <span class="menu-text">Notifications</span>
+            </div>
+            <i class="fa-solid fa-chevron-right menu-arrow"></i>
+        </a>
+
+        <a href="language.html" class="menu-item">
+            <div class="menu-left">
+                <div class="menu-icon">
+                    <i class="fa-solid fa-language"></i>
+                </div>
+                <span class="menu-text">Language Settings</span>
+            </div>
+            <i class="fa-solid fa-chevron-right menu-arrow"></i>
+        </a>
+
+        <a href="help.html" class="menu-item">
+            <div class="menu-left">
+                <div class="menu-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <span class="menu-text">Help & Support</span>
+            </div>
+            <i class="fa-solid fa-chevron-right menu-arrow"></i>
+        </a>
+
+        <a href="about.html" class="menu-item">
+            <div class="menu-left">
+                <div class="menu-icon">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+                <span class="menu-text">About PICKUP</span>
+            </div>
+            <i class="fa-solid fa-chevron-right menu-arrow"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- LEGAL -->
+
+<section class="section">
+
+    <div class="section-heading">
+        <h3>Legal</h3>
+        <span>Information</span>
+    </div>
+
+    <div class="menu">
+
+        <a href="privacy-policy.html" class="menu-item">
+            <div class="menu-left">
+                <div class="menu-icon">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <span class="menu-text">Privacy Policy</span>
+            </div>
+            <i class="fa-solid fa-chevron-right menu-arrow"></i>
+        </a>
+
+        <a href="terms.html" class="menu-item">
+            <div class="menu-left">
+                <div class="menu-icon">
+                    <i class="fa-solid fa-file-contract"></i>
+                </div>
+                <span class="menu-text">Terms & Conditions</span>
+            </div>
+            <i class="fa-solid fa-chevron-right menu-arrow"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ACCOUNT SETTINGS -->
+
+<section class="section">
+
+    <div class="section-heading">
+        <h3>Account Settings</h3>
+        <span>Security</span>
+    </div>
+
+    <div class="menu">
+
+        <a href="change-password.html" class="menu-item">
+            <div class="menu-left">
+                <div class="menu-icon">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <span class="menu-text">Change Password</span>
+            </div>
+            <i class="fa-solid fa-chevron-right menu-arrow"></i>
+        </a>
+
+        <button class="menu-item logout-btn" id="logoutBtn">
+            <div class="menu-left">
+                <div class="menu-icon">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </div>
+                <span class="menu-text">Logout</span>
+            </div>
+            <i class="fa-solid fa-chevron-right menu-arrow"></i>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <a href="captain-dashboard.html">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="captain-rides.html">
+      <i class="fa-solid fa-car-side"></i>
+        <span>Rides</span>
+    </a>
+
+    <a href="captain-profile.html" class="active">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+    </a>
+
+</nav>
+
+
+<!-- SUPABASE FUNCTIONALITY -->
+
+<script type="module">
+
+import { supabase } from "./supabase.js";
+
+let captainUser = null;
+let captainProfile = null;
+
+const $ = (id) => document.getElementById(id);
+
+
+// LOAD CAPTAIN PROFILE
+
+async function loadCaptainProfile() {
+
+    try {
+
+        const { data: sessionData, error: sessionError } =
+            await supabase.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        captainUser = sessionData.session?.user;
+
+        if (!captainUser) {
+            window.location.replace("login.html");
+            return;
+        }
+
+        const { data, error } = await supabase
+            .from("profiles")
+            .select("full_name, phone, email, profile_photo, role, driver_status")
+            .eq("id", captainUser.id)
+            .single();
+
+        if (error) throw error;
+
+        if (data.role !== "captain") {
+            window.location.replace("login.html");
+            return;
+        }
+
+        captainProfile = data;
+
+        $("captainName").textContent =
+            data.full_name || "Captain Name";
+
+        $("captainEmail").textContent =
+            data.email || captainUser.email || "Email not available";
+
+        $("captainPhone").textContent =
+            data.phone || "Phone not available";
+
+
+        // VERIFICATION STATUS
+
+        const status = data.driver_status || "pending";
+
+        $("verificationStatus").textContent =
+            status.charAt(0).toUpperCase() + status.slice(1);
+
+        $("verificationStatus").className =
+            "status " + status;
+
+        localStorage.setItem("pickup_driver_status", status);
+
+
+        // PROFILE PHOTO
+
+        const photoBox = $("profilePhoto");
+
+        if (data.profile_photo) {
+
+            const { data: photoData, error: photoError } =
+                await supabase.storage
+                    .from("Profile-photos")
+                    .createSignedUrl(data.profile_photo, 3600);
+
+            if (!photoError && photoData?.signedUrl) {
+
+                const img = document.createElement("img");
+
+                img.src = photoData.signedUrl;
+                img.alt = "Captain photo";
+
+                photoBox.replaceChildren(img);
+
+            } else {
+
+                photoBox.textContent =
+                    (data.full_name || "P").charAt(0).toUpperCase();
+            }
+
+        } else {
+
+            photoBox.textContent =
+                (data.full_name || "P").charAt(0).toUpperCase();
+        }
+
+    } catch (error) {
+
+        console.error("Captain profile error:", error);
+
+        alert("Unable to load profile: " + error.message);
+    }
+}
+
+
+// EDIT PROFILE NAME
+
+$("editBtn").addEventListener("click", async () => {
+
+    if (!captainUser || !captainProfile) return;
+
+    const newName = prompt(
+        "Enter your name:",
+        captainProfile.full_name || ""
+    );
+
+    if (newName === null || !newName.trim()) return;
+
+    try {
+
+        const { error } = await supabase
+            .from("profiles")
+            .update({
+                full_name: newName.trim()
+            })
+            .eq("id", captainUser.id);
+
+        if (error) throw error;
+
+        captainProfile.full_name = newName.trim();
+
+        $("captainName").textContent = newName.trim();
+
+        alert("Profile updated successfully!");
+
+    } catch (error) {
+
+        alert("Update failed: " + error.message);
+    }
+
+});
+
+
+// LOGOUT
+
+const logoutBtn = $("logoutBtn");
+
+logoutBtn.addEventListener("click", async () => {
+
+    const confirmLogout = confirm(
+        "Are you sure you want to logout? Your account will not be deleted."
+    );
+
+    if (!confirmLogout) return;
+
+    logoutBtn.disabled = true;
+
+    logoutBtn.querySelector(".menu-text").textContent =
+        "Logging out...";
+
+    try {
+
+        const { error } = await supabase.auth.signOut();
+
+        if (error) throw error;
+
+        localStorage.removeItem("pickup_name");
+        localStorage.removeItem("pickup_email");
+        localStorage.removeItem("pickup_phone");
+        localStorage.removeItem("pickup_photo");
+        localStorage.removeItem("pickup_driver_status");
+
+        window.location.replace("login.html");
+
+    } catch (error) {
+
+        alert("Logout failed: " + error.message);
+
+        logoutBtn.disabled = false;
+
+        logoutBtn.querySelector(".menu-text").textContent =
+            "Logout";
+    }
+
+});
+
+
+loadCaptainProfile();
+
+</script>
+
+</body>
+</html>
